@@ -35,7 +35,8 @@ const ICONS = {
 const icon = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 
 const VER = Date.now().toString(36); // CSS·JS를 고치면 다시 조립해 브라우저가 새 파일을 받게 함
-const SITE_URL = 'https://www.haesin.kr'; // 새 도메인으로 바꿔 주세요
+// Netlify가 빌드할 때 알려 주는 실제 사이트 주소(URL)를 씀. 도메인을 연결하면 자동으로 그 주소로 바뀜
+const SITE_URL = (process.env.URL || 'https://www.haesin.kr').replace(/\/$/, '');
 
 function header(nav) {
   const gnb = MENU.map(m => `<li${m.key === nav ? ' class="on"' : ''}><a href="${m.href}">${m.label}</a><ul class="sub">${m.sub.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></li>`).join('');
@@ -154,7 +155,9 @@ function page({ file, title, desc, nav, home, body, ogImage }) {
 <meta property="og:site_name" content="주식회사 해신">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE_URL}${ogImage || '/assets/img/og.jpg'}">
+<meta property="og:image" content="${SITE_URL}${ogImage || '/assets/img/og-share.jpg'}">
+<meta property="og:url" content="${SITE_URL}/${file === 'index.html' ? '' : file}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">

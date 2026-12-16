@@ -132,7 +132,7 @@ body.menu-open .menu-btn span { background: var(--ink) !important; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,20,52,.78) 0%, rgba(8,20,52,.45) 55%, rgba(8,20,52,.2) 100%), linear-gradient(0deg, rgba(8,20,52,.55), transparent 40%); }
 .hero > .wrap { position: relative; z-index: 1; width: 100%; padding-top: var(--head); padding-bottom: clamp(120px, 20.5vh, 220px); }
 .hero h1 { color: #fff; font-size: clamp(38px, 6.2vw, 76px); line-height: 1.32; letter-spacing: -0.03em; }
-.hero p { margin-top: 24px; font-size: clamp(16px, 1.6vw, 20px); max-width: 560px; color: #dce5fa; }
+.hero p { margin-top: 24px; font-size: clamp(16px, 1.6vw, 20px); max-width: 680px; color: #dce5fa; }
 .hero .btns { margin-top: 36px; }
 .hero .stats { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; border-top: 1px solid rgba(255,255,255,.18); background: rgba(8,20,52,.35); backdrop-filter: blur(6px); }
 .hero .stats ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }

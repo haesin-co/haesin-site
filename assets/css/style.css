@@ -130,7 +130,7 @@ body.menu-open .menu-btn span { background: var(--ink) !important; }
 /* 화면을 꽉 채우고, 유튜브 제목·버튼이 보이지 않도록 살짝 확대 */
 .hero .video iframe { position: absolute; top: 50%; left: 50%; width: max(100cqw, calc(100cqh * 16 / 9)); height: max(100cqh, calc(100cqw * 9 / 16)); max-width: none; transform: translate(-50%, -50%) scale(1.2); border: 0; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,20,52,.78) 0%, rgba(8,20,52,.45) 55%, rgba(8,20,52,.2) 100%), linear-gradient(0deg, rgba(8,20,52,.55), transparent 40%); }
-.hero > .wrap { position: relative; z-index: 1; width: 100%; padding-top: var(--head); }
+.hero > .wrap { position: relative; z-index: 1; width: 100%; padding-top: var(--head); padding-bottom: 140px; }
 .hero h1 { color: #fff; font-size: clamp(38px, 6.2vw, 76px); line-height: 1.32; letter-spacing: -0.03em; }
 .hero p { margin-top: 24px; font-size: clamp(16px, 1.6vw, 20px); max-width: 560px; color: #dce5fa; }
 .hero .btns { margin-top: 36px; }
@@ -373,6 +373,7 @@ body.menu-open .menu-btn span { background: var(--ink) !important; }
   .hero .stats li:nth-child(3) { border-left: 0; padding-left: 0; }
   .hero .stats li:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.14); }
   .hero .stats li { padding-block: 16px; }
+  .hero > .wrap { padding-bottom: 200px; }
   .split, .split.wide-l { grid-template-columns: minmax(0, 1fr); }
   .year { grid-template-columns: 140px minmax(0, 1fr); }
 }
@@ -389,7 +390,7 @@ body.menu-open .menu-btn span { background: var(--ink) !important; }
   .award b { font-size: 16px; }
   .hero { min-height: 92svh; align-items: flex-start; }
   .hero .video { display: none; }
-  .hero > .wrap { padding-top: calc(var(--head) + 72px); }
+  .hero > .wrap { padding-top: calc(var(--head) + 72px); padding-bottom: 0; }
   .hero .stats li { padding: 14px 0 14px 14px; }
   .hero .stats li:nth-child(odd) { padding-left: 0; border-left: 0; }
   .hero .stats span { font-size: 12px; }

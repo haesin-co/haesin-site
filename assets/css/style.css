@@ -509,4 +509,4 @@ body.menu-open .menu-btn span { background: var(--ink) !important; }
 }
 
 /* PC에서만 줄바꿈 */
-@media (max-width: 1023px) { .pc-br { display: none; } }
+@media (max-width: 1023px) { .pc-br { display: none; } .lead { max-width: none; } }

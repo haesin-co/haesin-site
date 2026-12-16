@@ -507,3 +507,6 @@ body.menu-open .menu-btn span { background: var(--ink) !important; }
   .post-nav { grid-template-columns: minmax(0, 1fr); }
   .post-nav > :last-child { text-align: left; border-left: 0; border-top: 1px solid var(--line); padding-left: 8px; }
 }
+
+/* PC에서만 줄바꿈 */
+@media (max-width: 1023px) { .pc-br { display: none; } }

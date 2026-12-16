@@ -44,7 +44,7 @@ function header(nav) {
   return `<a class="skip" href="#main">본문 바로가기</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="주식회사 해신 홈"><img class="c" src="assets/img/logo.png" alt="주식회사 해신" width="513" height="129"><img class="w" src="assets/img/logo-white.png" alt="" width="513" height="129"></a>
+    <a class="logo" href="index.html" aria-label="주식회사 해신 홈"><img class="c" src="assets/img/logo.png" alt="주식회사 해신" width="512" height="129"><img class="w" src="assets/img/logo-white.png" alt="" width="512" height="129"></a>
     <nav aria-label="주 메뉴"><ul class="gnb">${gnb}</ul></nav>
     <div class="util">
       <div class="lang" aria-label="언어"><a href="index.html" aria-current="true" lang="ko">KOR</a><a href="https://haesin.kr/en/home-en/" lang="en">ENG</a><a href="https://haesin.kr/cn/home-cn/" lang="zh">中文</a></div>
@@ -65,7 +65,7 @@ function header(nav) {
 const footer = `<footer class="site-foot">
   <div class="wrap">
     <div class="top">
-      <a class="logo" href="index.html"><img src="assets/img/logo-white.png" alt="주식회사 해신" width="513" height="129"></a>
+      <a class="logo" href="index.html"><img src="assets/img/logo-white.png" alt="주식회사 해신" width="512" height="129"></a>
       <nav aria-label="바닥 메뉴">${MENU.map(m => `<a href="${m.href}">${m.label}</a>`).join('')}<a href="contact.html">문의하기</a><a href="privacy.html">개인정보처리방침</a></nav>
     </div>
     <div class="info">

@@ -227,11 +227,14 @@ body.menu-open .menu-btn span { background: var(--ink) !important; }
 .brand { display: flex; flex-direction: column; border-radius: var(--radius); overflow: hidden; background: var(--blue-dark); color: #c9d6f5; }
 .brand .logo-box { height: 150px; display: flex; align-items: center; justify-content: center; padding: 24px 28px; background: linear-gradient(160deg, #2d52b0, #1b3787); }
 /* 로고마다 가로세로 비율과 획 굵기가 달라, 눈에 보이는 크기(무게감)가 비슷하도록 폭을 따로 맞춤 */
-.brand .logo-box img { width: var(--lw, 60%); max-height: 100%; object-fit: contain; }
-.brand .logo-box img[src*="brand-bonhae"] { --lw: 37%; }
-.brand .logo-box img[src*="brand-hangeonwon"] { --lw: 62%; }
-.brand .logo-box img[src*="brand-lusenia"] { --lw: 86%; }
-.brand .logo-box img[src*="brand-haeriom"] { --lw: 60%; }
+.brand .logo-box { container-type: size; --s: 1.563; }
+.brands .logo-box { --s: 1; }
+/* PC 메인 기준 로고 크기를 칸 높이에 맞춰 비례 적용, 칸이 좁으면 루세니아 기준으로 함께 축소 */
+.brand .logo-box img { width: min(calc(var(--k, 1) * var(--s) * 100cqh), calc(var(--k, 1) / 1.735 * 85cqw)); max-width: none; max-height: none; height: auto; object-fit: contain; }
+.brand .logo-box img[src*="brand-bonhae"] { --k: .745; }
+.brand .logo-box img[src*="brand-hangeonwon"] { --k: 1.255; }
+.brand .logo-box img[src*="brand-lusenia"] { --k: 1.735; }
+.brand .logo-box img[src*="brand-haeriom"] { --k: 1.216; }
 .brand .txt { padding: 20px 22px 24px; }
 .brand .cat { font-size: 13px; font-weight: 700; color: var(--sky); }
 .brand h3 { color: #fff; font-size: 20px; margin: 4px 0 6px; }
@@ -424,10 +427,6 @@ body.menu-open .menu-btn span { background: var(--ink) !important; }
   .site-foot nav a { display: inline-block; padding: 8px 0; }
   .site-foot address a { display: inline-block; padding: 4px 0; }
   /* 메인 브랜드(2열)는 칸이 좁아 로고를 더 크게 */
-  .brands .logo-box img[src*="brand-bonhae"] { --lw: 48%; }
-  .brands .logo-box img[src*="brand-hangeonwon"] { --lw: 84%; }
-  .brands .logo-box img[src*="brand-lusenia"] { --lw: 96%; }
-  .brands .logo-box img[src*="brand-haeriom"] { --lw: 76%; }
   .brands .logo-box { padding: 14px 12px; }
 }
 /* 아주 좁은 폰(360px 안팎): 숫자·수상명이 두 줄로 쪼개지지 않게 */

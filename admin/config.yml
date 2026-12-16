@@ -1,0 +1,76 @@
+# 해신 홈페이지 관리자 설정 (Decap CMS)
+# 글을 저장하면 GitHub 저장소의 content 폴더에 파일로 저장되고, 호스팅이 자동으로 사이트를 다시 만듭니다.
+
+backend:
+  name: github
+  repo: OWNER/REPO          # ← 개설할 때 회사 GitHub 저장소 이름으로 바꿉니다 (예: haesin-co/haesin-site)
+  branch: main
+  commit_messages:
+    create: "글 등록: {{collection}} {{slug}}"
+    update: "글 수정: {{collection}} {{slug}}"
+    delete: "글 삭제: {{collection}} {{slug}}"
+    uploadMedia: "사진 올림: {{path}}"
+    deleteMedia: "사진 삭제: {{path}}"
+
+# 내 PC에서 시험할 때만 true (npx decap-server 실행 필요). 올릴 때는 그대로 두어도 무방합니다.
+local_backend: true
+
+locale: ko
+site_url: https://www.haesin.kr
+display_url: https://www.haesin.kr
+logo_url: /assets/img/logo.png
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: notice
+    label: 공지사항
+    label_singular: 공지
+    description: 홍보센터 › 공지사항에 올라가는 글입니다.
+    folder: content/notice
+    create: true
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{date | date('YYYY.MM.DD')}}  {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: 제목, name: title, widget: string }
+      - { label: 날짜, name: date, widget: datetime, format: YYYY-MM-DD, date_format: YYYY.MM.DD, time_format: false, default: "{{now}}" }
+      - { label: 분류, name: tag, widget: select, options: [공지, 안내, 채용, 행사, 기타], default: 공지 }
+      - { label: 내용, name: body, widget: markdown, required: false, hint: "내용을 비워 두면 목록에 제목만 보이고, 눌러서 들어가는 페이지는 만들지 않습니다." }
+
+  - name: press
+    label: 회사 소식
+    label_singular: 소식
+    description: 홍보센터 › 회사 소식 카드와 메인 화면 '최근 소식'(최신 3건)에 올라갑니다.
+    folder: content/press
+    create: true
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{date | date('YYYY.MM.DD')}}  {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: 제목, name: title, widget: string }
+      - { label: 날짜, name: date, widget: datetime, format: YYYY-MM-DD, date_format: YYYY.MM.DD, time_format: false, default: "{{now}}" }
+      - { label: 분류, name: tag, widget: select, options: [수상, 선정, 생산, 수출, 연구, 협약, 행사, 언론, 기타], default: 수상 }
+      - { label: 한 줄 요약, name: summary, widget: string, required: false, hint: "목록 카드에 제목 아래 작게 보입니다. 비워도 됩니다." }
+      - { label: 대표 사진, name: thumbnail, widget: image, required: false, hint: "글 맨 위에 크게 보이는 사진입니다. 가로 사진(1600px 안팎)을 권장합니다." }
+      - { label: 내용, name: body, widget: markdown, required: false, hint: "내용을 비워 두면 목록에 제목만 보이고, 눌러서 들어가는 페이지는 만들지 않습니다." }
+
+  - name: awards
+    label: 수상·협약
+    label_singular: 수상·협약
+    description: 홍보센터 › 수상·협약 목록에 올라갑니다.
+    folder: content/awards
+    create: true
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{date | date('YYYY.MM.DD')}}  [{{tag}}] {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: 제목, name: title, widget: string }
+      - { label: 날짜, name: date, widget: datetime, format: YYYY-MM-DD, date_format: YYYY.MM.DD, time_format: false, default: "{{now}}" }
+      - { label: 분류, name: tag, widget: select, options: [수상, 협약, 인증, 선정], default: 수상 }
+      - { label: 내용, name: body, widget: markdown, required: false, hint: "비워 두면 목록에 제목만 보입니다." }

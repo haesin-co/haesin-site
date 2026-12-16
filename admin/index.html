@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>해신 홈페이지 관리자</title>
+<link rel="icon" href="../assets/img/favicon.png">
+</head>
+<body>
+<!-- 관리자 화면 프로그램(Decap CMS, 무료 공개 프로그램). 설정은 같은 폴더의 config.yml -->
+<script src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js"></script>
+<script>
+  // 미리보기 화면에 사이트 디자인을 입힘
+  CMS.registerPreviewStyle('/assets/css/style.css');
+  CMS.registerPreviewStyle('.preview{padding:24px;font-family:Pretendard,"Malgun Gothic",sans-serif}', { raw: true });
+</script>
+</body>
+</html>

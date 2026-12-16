@@ -1,0 +1,30 @@
+# Netlify 호스팅 설정: 관리자 화면에서 글을 저장하면 아래 명령으로 사이트를 다시 만든 뒤 공개합니다.
+[build]
+  command = "node _build/build.mjs ."
+  publish = "."
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# 관리자 화면은 검색엔진에 노출하지 않음
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# 사이트 원본·안내 파일은 방문자에게 보이지 않게
+[[redirects]]
+  from = "/_build/*"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/README.txt"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404"
+  status = 404
+  force = true

@@ -95,7 +95,7 @@ const rowHtml = (p) => {
   return p.url ? `<li><a href="${p.url}">${inner}</a></li>` : `<li><div class="row">${inner}</div></li>`;
 };
 const cardHtml = (p, withSummary) => {
-  const inner = `<span class="tag">${esc(p.tag)}</span><h3>${esc(p.title)}</h3>${withSummary && p.summary ? `<p>${esc(p.summary)}</p>` : ''}<time datetime="${esc(p.date)}">${showDate(p.date)}</time>`;
+  const inner = `${p.thumbnail ? `<figure class="thumb"><img src="${esc(p.thumbnail)}" alt="" loading="lazy"></figure>` : ''}<span class="tag">${esc(p.tag)}</span><h3>${esc(p.title)}</h3>${withSummary && p.summary ? `<p>${esc(p.summary)}</p>` : ''}<time datetime="${esc(p.date)}">${showDate(p.date)}</time>`;
   return p.url ? `<a href="${p.url}">${inner}</a>` : `<div class="item">${inner}</div>`;
 };
 const empty = '<p class="empty">등록된 글이 없습니다.</p>';

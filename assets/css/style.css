@@ -253,6 +253,10 @@ body.menu-open .menu-btn span { background: var(--ink) !important; }
 .news a, .news .item { display: flex; flex-direction: column; gap: 12px; padding: 26px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); transition: border-color .2s; min-height: 200px; }
 .news p { margin: -4px 0 0; font-size: 15px; color: var(--muted); }
 .news a:hover { border-color: var(--blue); }
+.news a, .news .item { overflow: hidden; }
+.news .thumb { margin: -26px -26px 6px; aspect-ratio: 16 / 10; overflow: hidden; background: #e9eefb; }
+.news .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.news a:hover .thumb img { transform: scale(1.04); }
 .news .tag { align-self: start; font-size: 13px; font-weight: 700; color: var(--blue); background: #e9eefb; padding: 4px 10px; border-radius: 6px; }
 .news h3 { font-size: 18px; line-height: 1.45; }
 .news time { margin-top: auto; }

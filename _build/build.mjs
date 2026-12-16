@@ -89,6 +89,39 @@ const footer = `<footer class="site-foot">
   <a class="kakao" href="https://pf.kakao.com/_ixaXNb" target="_blank" rel="noopener" aria-label="카카오톡 상담">${icon('chat')}</a>
 </div>`;
 
+// ── 줄바꿈 다듬기: 본문 글자에만 적용 (태그·속성·스크립트 제외) ──
+// 가운뎃점 앞뒤로는 줄을 바꾸지 않고, 붙어 다녀야 할 말(1,200만 불 / 볼 수 있다 / 2025년 10월 등)은 묶음
+const NB = '\u00a0', WJ = '\u2060';
+function typoText(s) {
+  return s
+    .replace(/ · /g, NB + '· ')
+    .replace(/([^\s])·(?=[^\s])/g, '$1' + WJ + '·' + WJ)
+    .replace(/(\d)만 불/g, '$1만' + NB + '불')
+    .replace(/(\d+)년 (\d+)월/g, '$1년' + NB + '$2월')
+    .replace(/ 수 (있|없)/g, NB + '수 $1')
+    .replace(/의 탑/g, '의' + NB + '탑')
+    .replace(/장관 표창/g, '장관' + NB + '표창')
+    .replace(/(한|일) (방울|년)/g, '$1' + NB + '$2')
+    .replace(/수원 지점/g, '수원' + NB + '지점')
+    .replace(/웰컴 투 팁스/g, '웰컴' + NB + '투' + NB + '팁스')
+    .replace(/IR Build Up/g, 'IR' + NB + 'Build' + NB + 'Up')
+    .replace(/([^\s(])\(/g, '$1' + WJ + '(')
+    .replace(/\)(?=[가-힣])/g, ')' + WJ)
+    .replace(/([^\s])~(?=[^\s])/g, '$1' + WJ + '~' + WJ)
+    .replace(/(기술|노하우) 이전/g, '$1' + NB + '이전')
+    .replace(/무역의 날/g, '무역의' + NB + '날')
+    .replace(/진흥 유공/g, '진흥' + NB + '유공')
+    .replace(/통상실시권 (설정|계약)/g, '통상실시권' + NB + '$1')
+    .replace(/가정간편식 \(/g, '가정간편식' + NB + '(')
+    .replace(/다졌습니다\. 이 /g, '다졌습니다. 이' + NB);
+}
+function typo(html) {
+  const i = html.indexOf('<body');
+  if (i < 0) return html;
+  const body = html.slice(i).split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>)/);
+  return html.slice(0, i) + body.map((part, k) => k % 2 ? part : part.replace(/>([^<]+)</g, (m, s) => '>' + typoText(s) + '<')).join('');
+}
+
 // ── 홍보센터 글: 목록·카드·상세 페이지 ──
 const POSTS = loadPosts(OUT);
 const rowHtml = (p) => {
@@ -146,7 +179,7 @@ for (const f of fs.readdirSync(SRC).filter(f => f.endsWith('.html'))) {
   const meta = JSON.parse(raw.slice(0, nl));
   const body = fillContent(raw.slice(nl + 1)).replace(/\{\{icon:(\w+)\}\}/g, (_, n) => icon(n));
   const title = meta.home ? '주식회사 해신 | K-수산물의 가치를 끝까지' : `${meta.title} | 주식회사 해신`;
-  fs.writeFileSync(path.join(OUT, f), page({ file: f, title, desc: meta.desc, nav: meta.nav, home: meta.home, body }));
+  fs.writeFileSync(path.join(OUT, f), typo(page({ file: f, title, desc: meta.desc, nav: meta.nav, home: meta.home, body })));
   built.push(f);
   console.log('built', f);
 }
@@ -181,7 +214,7 @@ ${p.html}
     </article>
   </div>
 </section>`;
-    fs.writeFileSync(path.join(OUT, p.url), page({ file: p.url, title: `${esc(p.title)} | 주식회사 해신`, desc, nav: 'news', body, ogImage: p.thumbnail && p.thumbnail.startsWith('/') ? p.thumbnail : '' }));
+    fs.writeFileSync(path.join(OUT, p.url), typo(page({ file: p.url, title: `${esc(p.title)} | 주식회사 해신`, desc, nav: 'news', body, ogImage: p.thumbnail && p.thumbnail.startsWith('/') ? p.thumbnail : '' })));
     built.push(p.url);
   });
 }

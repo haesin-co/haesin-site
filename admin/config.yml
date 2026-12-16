@@ -3,7 +3,7 @@
 
 backend:
   name: github
-  repo: OWNER/REPO          # ← 개설할 때 회사 GitHub 저장소 이름으로 바꿉니다 (예: haesin-co/haesin-site)
+  repo: haesin-co/haesin-site
   branch: main
   commit_messages:
     create: "글 등록: {{collection}} {{slug}}"

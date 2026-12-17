@@ -75,8 +75,8 @@ const ICONS = {
 const icon = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 
 const VER = Date.now().toString(36); // CSS·JS를 고치면 다시 조립해 브라우저가 새 파일을 받게 함
-// 사이트 주소: SITE_URL 환경변수 > Netlify(URL) > Cloudflare Pages > 기본값. 도메인 연결 후에는 기본값만 바꾸면 됨
-const SITE_URL = (process.env.SITE_URL || process.env.URL || (process.env.CF_PAGES ? 'https://haesin-co.pages.dev' : 'https://www.haesin.kr')).replace(/\/$/, '');
+// 사이트 주소: SITE_URL 환경변수 > 기본값(haesin.kr, 2026-12-17 연결)
+const SITE_URL = (process.env.SITE_URL || 'https://haesin.kr').replace(/\/$/, '');
 
 function header(nav, lang, file) {
   const L = LANGS[lang], t = L.t;
@@ -189,7 +189,7 @@ function fillContent(body) {
 
 function page({ file, title, desc, nav, home, body, ogImage, lang = 'ko' }) {
   const L = LANGS[lang];
-  const url = (lg) => `${SITE_URL}/${LANGS[lg].dir}${file === 'index.html' ? '' : file}`;
+  const url = (lg) => `${SITE_URL}/${LANGS[lg].dir}${file === 'index.html' ? '' : file.replace(/\.html$/, '')}`;
   const alts = lang === 'ko' && !HAS.en.has(file) ? '' : Object.keys(LANGS).filter(k => k === 'ko' || HAS[k].has(file)).map(k => `\n<link rel="alternate" hreflang="${LANGS[k].html}" href="${url(k)}">`).join('');
   const html = `<!DOCTYPE html>
 <html lang="${L.html}">
@@ -295,7 +295,7 @@ console.log('built', Object.values(POSTS).flat().filter(p => p.url).length, 'pos
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${built.map(f => `  <url><loc>${SITE_URL}/${f.replace(/(^|\/)index\.html$/, '$1')}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${built.map(f => `  <url><loc>${SITE_URL}/${f.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nDisallow: /admin/\nSitemap: ${SITE_URL}/sitemap.xml\n`);

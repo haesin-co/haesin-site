@@ -5,7 +5,7 @@ backend:
   name: github
   repo: haesin-co/haesin-site
   branch: main
-  # 로그인: 이 사이트의 /api/auth (Cloudflare Pages Functions, functions/api 폴더). 도메인을 바꾸면 이 주소도 바꿔 주세요
+  # 로그인: pages.dev 의 /api/auth (Cloudflare Pages Functions). 관리자 화면은 https://haesin-co.pages.dev/admin 에서 사용 (GitHub OAuth 앱 콜백이 pages.dev 기준)
   base_url: https://haesin-co.pages.dev
   auth_endpoint: api/auth
   commit_messages:
@@ -19,8 +19,8 @@ backend:
 local_backend: true
 
 locale: ko
-site_url: https://www.haesin.kr
-display_url: https://www.haesin.kr
+site_url: https://haesin.kr
+display_url: https://haesin.kr
 logo_url: /assets/img/logo.png
 
 media_folder: assets/uploads

@@ -1,0 +1,26 @@
+# 옛날 홈페이지(워드프레스) 주소로 들어오면 새 사이트의 같은 페이지로 보냄
+/home-kr/* / 301
+/about-us-kr/* /about 301
+/business-area-kr/* /aquaculture 301
+/rnd-kr/* /rnd 301
+/community-kr/* /news 301
+/about-us/* /en/about 301
+/business-area/* /en/aquaculture 301
+/community/* /en/news 301
+/en/home-en/* /en/ 301
+/en/main-en/* /en/ 301
+/en/about-us/* /en/about 301
+/en/business-areas/* /en/aquaculture 301
+/en/rnd/* /en/rnd 301
+/en/community/* /en/news 301
+/en/20* /en/news 301
+/cn/home-cn/* /cn/ 301
+/cn/main-cn/* /cn/ 301
+/cn/%E5%85%AC%E5%8F%B8%E4%BB%8B%E7%BB%8D/* /cn/about 301
+/cn/%E4%B8%9A%E5%8A%A1%E9%A2%86%E5%9F%9F/* /cn/aquaculture 301
+/cn/%E7%A0%94%E7%A9%B6%E5%BC%80%E5%8F%91/* /cn/rnd 301
+/cn/%E5%AE%A2%E6%88%B7%E6%9C%8D%E5%8A%A1/* /cn/contact 301
+/cn/20* /cn/news 301
+/20* /news 301
+/wp-content/* / 301
+/wp-admin/* /admin/ 301

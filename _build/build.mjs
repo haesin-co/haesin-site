@@ -44,7 +44,7 @@ function header(nav) {
   return `<a class="skip" href="#main">본문 바로가기</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="주식회사 해신 홈"><img class="c" src="assets/img/logo.png" alt="주식회사 해신" width="512" height="129"><img class="w" src="assets/img/logo-white.png" alt="" width="512" height="129"></a>
+    <a class="logo" href="index.html" aria-label="주식회사 해신 홈"><img class="c" src="assets/img/logo.png?v=2" alt="주식회사 해신" width="1115" height="258"><img class="w" src="assets/img/logo-white.png?v=2" alt="" width="1115" height="258"></a>
     <nav aria-label="주 메뉴"><ul class="gnb">${gnb}</ul></nav>
     <div class="util">
       <div class="lang" aria-label="언어"><a href="index.html" aria-current="true" lang="ko">KOR</a><a href="https://haesin.kr/en/home-en/" lang="en">ENG</a><a href="https://haesin.kr/cn/home-cn/" lang="zh">中文</a></div>
@@ -65,7 +65,7 @@ function header(nav) {
 const footer = `<footer class="site-foot">
   <div class="wrap">
     <div class="top">
-      <a class="logo" href="index.html"><img src="assets/img/logo-white.png" alt="주식회사 해신" width="512" height="129"></a>
+      <a class="logo" href="index.html"><img src="assets/img/logo-white.png?v=2" alt="주식회사 해신" width="1115" height="258"></a>
       <nav aria-label="바닥 메뉴">${MENU.map(m => `<a href="${m.href}">${m.label}</a>`).join('')}<a href="contact.html">문의하기</a><a href="privacy.html">개인정보처리방침</a></nav>
     </div>
     <div class="info">
@@ -155,7 +155,7 @@ function page({ file, title, desc, nav, home, body, ogImage }) {
 <meta property="og:site_name" content="주식회사 해신">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE_URL}${ogImage || '/assets/img/og-image.jpg?v=3'}">${ogImage ? '' : '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="600">'}
+<meta property="og:image" content="${SITE_URL}${ogImage || '/assets/img/og-image.jpg?v=4'}">${ogImage ? '' : '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="600">'}
 <meta property="og:image:alt" content="주식회사 해신 - 해삼에서 시작하는 해양바이오 기업">
 <meta property="og:url" content="${SITE_URL}/${file === 'index.html' ? '' : file}">
 <meta name="twitter:card" content="summary_large_image">

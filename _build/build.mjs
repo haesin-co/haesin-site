@@ -35,8 +35,8 @@ const ICONS = {
 const icon = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 
 const VER = Date.now().toString(36); // CSS·JS를 고치면 다시 조립해 브라우저가 새 파일을 받게 함
-// Netlify가 빌드할 때 알려 주는 실제 사이트 주소(URL)를 씀. 도메인을 연결하면 자동으로 그 주소로 바뀜
-const SITE_URL = (process.env.URL || 'https://www.haesin.kr').replace(/\/$/, '');
+// 사이트 주소: SITE_URL 환경변수 > Netlify(URL) > Cloudflare Pages > 기본값. 도메인 연결 후에는 기본값만 바꾸면 됨
+const SITE_URL = (process.env.SITE_URL || process.env.URL || (process.env.CF_PAGES ? 'https://haesin-co.pages.dev' : 'https://www.haesin.kr')).replace(/\/$/, '');
 
 function header(nav) {
   const gnb = MENU.map(m => `<li${m.key === nav ? ' class="on"' : ''}><a href="${m.href}">${m.label}</a><ul class="sub">${m.sub.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></li>`).join('');

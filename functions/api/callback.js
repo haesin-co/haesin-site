@@ -1,4 +1,7 @@
 // 관리자 로그인 2단계: GitHub에서 돌아오면 토큰을 받아 관리자 화면(Decap CMS)에 전달
+// GitHub OAuth App '해신 홈페이지 관리자 (Cloudflare)'의 Client ID (공개값). 비밀키는 Cloudflare 설정의 GITHUB_CLIENT_SECRET에만 둠
+const CLIENT_ID = 'Ov23liAdfLCJLWIFtOqC';
+
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
   const code = url.searchParams.get('code');
@@ -9,7 +12,7 @@ export async function onRequestGet({ request, env }) {
     const r = await fetch('https://github.com/login/oauth/access_token', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'User-Agent': 'haesin-site-admin' },
-      body: JSON.stringify({ client_id: env.GITHUB_CLIENT_ID, client_secret: env.GITHUB_CLIENT_SECRET, code, redirect_uri: `${url.origin}/api/callback` }),
+      body: JSON.stringify({ client_id: (env.GITHUB_CLIENT_ID || CLIENT_ID), client_secret: env.GITHUB_CLIENT_SECRET, code, redirect_uri: `${url.origin}/api/callback` }),
     });
     const data = await r.json();
     if (data.access_token) { status = 'success'; content = { token: data.access_token, provider: 'github' }; }

@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 const ROOT = process.cwd(), OUT = path.join(ROOT, 'dist');
-const SKIP = new Set(['_build', 'content', 'dist', 'node_modules', 'README.txt', 'netlify.toml', '.git', '.github', '.gitignore']);
+const SKIP = new Set(['_build', 'content', 'functions', 'dist', 'node_modules', 'README.txt', 'netlify.toml', '.git', '.github', '.gitignore']);
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT);
 for (const name of fs.readdirSync(ROOT)) {

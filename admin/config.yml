@@ -5,9 +5,9 @@ backend:
   name: github
   repo: haesin-co/haesin-site
   branch: main
-  # 로그인은 Netlify에 등록해 둔 GitHub 연결을 그대로 사용 (사이트가 다른 곳에 있어도 동작)
-  base_url: https://api.netlify.com
-  site_domain: haesin-co.netlify.app
+  # 로그인: 이 사이트의 /api/auth (Cloudflare Pages Functions, functions/api 폴더). 도메인을 바꾸면 이 주소도 바꿔 주세요
+  base_url: https://haesin-co.pages.dev
+  auth_endpoint: api/auth
   commit_messages:
     create: "글 등록: {{collection}} {{slug}}"
     update: "글 수정: {{collection}} {{slug}}"

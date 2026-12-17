@@ -520,3 +520,10 @@ body.menu-open .menu-btn span { background: var(--ink) !important; }
 .ceo-photo img { object-position: 50% 30%; }
 @media (min-width:1024px){ .ceo-photo { max-width: 460px; justify-self: end; width: 100%; } }
 @media (max-width:1023px){ .ceo-photo { max-width: 440px; } }
+
+/* 영문·중문 페이지 */
+:lang(zh) { --font: "Pretendard Variable", Pretendard, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif; }
+html:lang(zh) body { word-break: normal; line-break: strict; }
+html:lang(en) body { word-break: normal; overflow-wrap: break-word; }
+.gnb > li > a, .gnb .sub a, .lang a { white-space: nowrap; }
+@media (max-width:767px){ html:lang(en) .hero h1 { font-size: 31px; line-height: 1.25; } html:lang(en) .hero .btns .btn { padding-left: 18px; padding-right: 18px; } }

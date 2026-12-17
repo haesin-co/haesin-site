@@ -1,4 +1,6 @@
 /* 주식회사 해신 · 공통 동작 */
+var LANG = (document.documentElement.lang || 'ko').slice(0, 2); // ko · en · zh
+var TXT = { ko: { close: '메뉴 닫기', open: '메뉴 열기', video: '해신 양식장 영상', subject: '홈페이지 문의' }, en: { close: 'Close menu', open: 'Open menu', video: 'Haesin farm video', subject: 'Website inquiry' }, zh: { close: '关闭菜单', open: '打开菜单', video: '海神养殖场视频', subject: '网站咨询' } }[LANG] || {};
 (function () {
   var body = document.body;
   var head = document.querySelector('.site-head');
@@ -15,7 +17,7 @@
     body.classList.toggle('menu-open', open);
     drawer.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', open);
-    btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    btn.setAttribute('aria-label', open ? TXT.close : TXT.open);
   }
   btn.addEventListener('click', function () { setMenu(!drawer.classList.contains('open')); });
   drawer.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
@@ -29,7 +31,7 @@
     var id = v.getAttribute('data-yt');
     var f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&controls=0&rel=0&playsinline=1&modestbranding=1&disablekb=1&iv_load_policy=3';
-    f.title = '해신 양식장 영상';
+    f.title = TXT.video;
     f.allow = 'autoplay; encrypted-media';
     f.tabIndex = -1;
     f.setAttribute('aria-hidden', 'true');
@@ -73,9 +75,11 @@
       e.preventDefault();
       if (!form.reportValidity()) return;
       var d = new FormData(form);
-      var lines = ['[홈페이지 문의] ' + d.get('type'), '', '회사명: ' + d.get('company'), '담당자: ' + d.get('name'), '연락처: ' + d.get('phone'), '이메일: ' + d.get('email'), '국가: ' + (d.get('country') || '-'), '', d.get('message')];
+      // 항목 이름은 화면의 라벨 그대로 (영문·중문 페이지에서도 맞는 말로 나감)
+      var lab = function (n) { var l = form.querySelector('label[for="' + n + '"]'); return l ? l.textContent.replace('*', '').trim() : n; };
+      var lines = ['[' + TXT.subject + '] ' + d.get('type'), ''].concat(['company', 'name', 'phone', 'email', 'country'].map(function (n) { return lab(n) + ': ' + (d.get(n) || '-'); }), ['', d.get('message')]);
       var to = form.getAttribute('data-mailto');
-      location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('[홈페이지 문의] ' + d.get('type') + ' - ' + d.get('company')) + '&body=' + encodeURIComponent(lines.join('\n'));
+      location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('[' + TXT.subject + '] ' + d.get('type') + ' - ' + d.get('company')) + '&body=' + encodeURIComponent(lines.join('\n'));
       form.querySelector('.form-msg').classList.add('on');
     });
   }

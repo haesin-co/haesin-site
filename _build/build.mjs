@@ -6,12 +6,51 @@ import { BOARDS, esc, loadPosts, showDate } from './content.mjs';
 const SRC = path.join(path.dirname(fileURLToPath(import.meta.url)), 'src');
 const OUT = process.argv[2];
 
-const MENU = [
-  { key: 'about', label: '회사소개', href: 'about.html', sub: [['개요·비전', 'about.html#overview'], ['CEO 인사말', 'about.html#ceo'], ['연혁', 'history.html'], ['인증·수상', 'about.html#certs'], ['사업장 안내', 'about.html#sites'], ['CI', 'about.html#ci']] },
-  { key: 'biz', label: '사업분야', href: 'aquaculture.html', sub: [['해삼 양식', 'aquaculture.html'], ['가공·수출', 'processing.html'], ['해양바이오 소재', 'bio.html'], ['브랜드', 'brands.html']] },
-  { key: 'rnd', label: '연구개발', href: 'rnd.html', sub: [['기업부설연구소', 'rnd.html#lab'], ['산학협력', 'rnd.html#partners'], ['특허·상표', 'rnd.html#ip']] },
-  { key: 'news', label: '홍보센터', href: 'news.html', sub: [['공지사항', 'news.html#notice'], ['회사 소식', 'news.html#press'], ['수상·협약', 'news.html#awards'], ['홍보영상', 'news.html#video']] },
-];
+// 언어별 문구. ko는 루트, en·cn은 같은 이름의 파일을 en/ · cn/ 폴더에 만듦 (src/en, src/cn)
+const LANGS = {
+  ko: {
+    dir: '', html: 'ko', og: 'ko_KR', name: '주식회사 해신', fullName: '주식회사 해신 Haesin Co.,Ltd.', homeTitle: '주식회사 해신 | K-수산물의 가치를 끝까지',
+    menu: [
+      { key: 'about', label: '회사소개', href: 'about.html', sub: [['개요·비전', 'about.html#overview'], ['CEO 인사말', 'about.html#ceo'], ['연혁', 'history.html'], ['인증·수상', 'about.html#certs'], ['사업장 안내', 'about.html#sites'], ['CI', 'about.html#ci']] },
+      { key: 'biz', label: '사업분야', href: 'aquaculture.html', sub: [['해삼 양식', 'aquaculture.html'], ['가공·수출', 'processing.html'], ['해양바이오 소재', 'bio.html'], ['브랜드', 'brands.html']] },
+      { key: 'rnd', label: '연구개발', href: 'rnd.html', sub: [['기업부설연구소', 'rnd.html#lab'], ['산학협력', 'rnd.html#partners'], ['특허·상표', 'rnd.html#ip']] },
+      { key: 'news', label: '홍보센터', href: 'news.html', sub: [['공지사항', 'news.html#notice'], ['회사 소식', 'news.html#press'], ['수상·협약', 'news.html#awards'], ['홍보영상', 'news.html#video']] },
+    ],
+    t: { skip: '본문 바로가기', home: '주식회사 해신 홈', langLabel: '언어', contact: '문의하기', drawerContact: 'B2B·수출 문의하기', menuOpen: '메뉴 열기', mainNav: '주 메뉴', footNav: '바닥 메뉴', privacy: '개인정보처리방침', ceo: '대표이사 김운봉', addr: '전남광주통합특별시 고흥군 도양읍 도양해안로 442', yt: '유튜브', blog: '네이버 블로그', store: '공식 스토어', kakao: '카카오톡 채널', ytQuick: '유튜브 채널', tel: '전화 문의 070-8065-5175', kakaoQuick: '카카오톡 상담', ogAlt: '주식회사 해신 - 해삼에서 시작하는 해양바이오 기업' },
+  },
+  en: {
+    dir: 'en/', html: 'en', og: 'en_US', name: 'Haesin Co., Ltd.', fullName: 'Haesin Co., Ltd.', homeTitle: 'Haesin Co., Ltd. | Marine Bio Company Rooted in Sea Cucumber',
+    menu: [
+      { key: 'about', label: 'Company', href: 'about.html', sub: [['Overview', 'about.html#overview'], ['CEO Message', 'about.html#ceo'], ['History', 'history.html'], ['Certifications & Awards', 'about.html#certs'], ['Locations', 'about.html#sites'], ['CI', 'about.html#ci']] },
+      { key: 'biz', label: 'Business', href: 'aquaculture.html', sub: [['Sea Cucumber Farming', 'aquaculture.html'], ['Processing & Export', 'processing.html'], ['Marine Bio Materials', 'bio.html'], ['Brands', 'brands.html']] },
+      { key: 'rnd', label: 'R&D', href: 'rnd.html', sub: [['Research Institute', 'rnd.html#lab'], ['University Partners', 'rnd.html#partners'], ['Patents & Trademarks', 'rnd.html#ip']] },
+      { key: 'news', label: 'Media', href: 'news.html', sub: [['Promotional Video', 'news.html#video'], ['News (Korean)', 'news.html#korean']] },
+    ],
+    t: { skip: 'Skip to content', home: 'Haesin Co., Ltd. home', langLabel: 'Language', contact: 'Contact Us', drawerContact: 'B2B & Export Inquiry', menuOpen: 'Open menu', mainNav: 'Main menu', footNav: 'Footer menu', privacy: 'Privacy Policy', ceo: 'CEO Kim Woon-bong', addr: '442 Doyanghaean-ro, Doyang-eup, Goheung-gun, Jeonnam-Gwangju Integrated Special City, Republic of Korea', yt: 'YouTube', blog: 'Naver Blog', store: 'Official Store', kakao: 'KakaoTalk Channel', ytQuick: 'YouTube channel', tel: 'Call +82-70-8065-5175', kakaoQuick: 'KakaoTalk chat', ogAlt: 'Haesin Co., Ltd. - Marine bio company rooted in sea cucumber' },
+  },
+  cn: {
+    dir: 'cn/', html: 'zh-CN', og: 'zh_CN', name: '株式会社海神', fullName: '株式会社海神 Haesin Co., Ltd.', homeTitle: '株式会社海神 | 源自海参的海洋生物企业',
+    menu: [
+      { key: 'about', label: '公司介绍', href: 'about.html', sub: [['公司概况', 'about.html#overview'], ['CEO致辞', 'about.html#ceo'], ['发展历程', 'history.html'], ['认证与荣誉', 'about.html#certs'], ['经营场所', 'about.html#sites'], ['CI', 'about.html#ci']] },
+      { key: 'biz', label: '业务领域', href: 'aquaculture.html', sub: [['海参养殖', 'aquaculture.html'], ['加工与出口', 'processing.html'], ['海洋生物原料', 'bio.html'], ['品牌', 'brands.html']] },
+      { key: 'rnd', label: '研究开发', href: 'rnd.html', sub: [['企业附属研究所', 'rnd.html#lab'], ['产学合作', 'rnd.html#partners'], ['专利与商标', 'rnd.html#ip']] },
+      { key: 'news', label: '宣传中心', href: 'news.html', sub: [['宣传视频', 'news.html#video'], ['公司新闻（韩文）', 'news.html#korean']] },
+    ],
+    t: { skip: '跳至正文', home: '株式会社海神 首页', langLabel: '语言', contact: '联系我们', drawerContact: 'B2B·出口咨询', menuOpen: '打开菜单', mainNav: '主菜单', footNav: '底部菜单', privacy: '隐私政策', ceo: '代表理事 Kim Woon-bong', addr: '韩国 全南光州统合特别市 高兴郡 道阳邑 道阳海岸路 442', yt: 'YouTube', blog: 'Naver 博客', store: '官方商店', kakao: 'KakaoTalk 频道', ytQuick: 'YouTube 频道', tel: '电话咨询 +82-70-8065-5175', kakaoQuick: 'KakaoTalk 咨询', ogAlt: '株式会社海神 - 源自海参的海洋生物企业' },
+  },
+};
+const MENU = LANGS.ko.menu;
+// 로고: 국문 페이지는 국문 가로형, 영문·중문 페이지는 영문 가로형 (공식 로고 PNG)
+LANGS.ko.logo = { c: 'logo.png?v=2', w: 'logo-white.png?v=2', width: 1115 };
+LANGS.en.logo = LANGS.cn.logo = { c: 'logo-en.png?v=1', w: 'logo-en-white.png?v=1', width: 1563 };
+const LANG_BTN = [['ko', 'KOR'], ['en', 'ENG'], ['cn', '中文']];
+// 지금 페이지의 다른 언어판 주소 (그 언어에 없는 페이지면 그 언어 첫 화면)
+const HAS = { ko: null, en: new Set(), cn: new Set() };
+function langHref(from, to, file) {
+  const up = LANGS[from].dir ? '../' : '';
+  const f = to === 'ko' || HAS[to].has(file) ? file : 'index.html';
+  return up + LANGS[to].dir + f;
+}
 
 const ICONS = {
   wave: '<path d="M3 15c2 0 2-2 4.5-2S10 15 12 15s2-2 4.5-2S19 15 21 15M3 19c2 0 2-2 4.5-2S10 19 12 19s2-2 4.5-2S19 19 21 19M12 3c-2.5 3-4 5-4 7a4 4 0 0 0 8 0c0-2-1.5-4-4-7Z"/>',
@@ -38,57 +77,63 @@ const VER = Date.now().toString(36); // CSS·JS를 고치면 다시 조립해 �
 // 사이트 주소: SITE_URL 환경변수 > Netlify(URL) > Cloudflare Pages > 기본값. 도메인 연결 후에는 기본값만 바꾸면 됨
 const SITE_URL = (process.env.SITE_URL || process.env.URL || (process.env.CF_PAGES ? 'https://haesin-co.pages.dev' : 'https://www.haesin.kr')).replace(/\/$/, '');
 
-function header(nav) {
-  const gnb = MENU.map(m => `<li${m.key === nav ? ' class="on"' : ''}><a href="${m.href}">${m.label}</a><ul class="sub">${m.sub.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></li>`).join('');
-  const drawer = MENU.map(m => `<li><a href="${m.href}">${m.label}</a><div class="sub">${m.sub.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}</div></li>`).join('');
-  return `<a class="skip" href="#main">본문 바로가기</a>
+function header(nav, lang, file) {
+  const L = LANGS[lang], t = L.t;
+  const gnb = L.menu.map(m => `<li${m.key === nav ? ' class="on"' : ''}><a href="${m.href}">${m.label}</a><ul class="sub">${m.sub.map(([x, h]) => `<li><a href="${h}">${x}</a></li>`).join('')}</ul></li>`).join('');
+  const drawer = L.menu.map(m => `<li><a href="${m.href}">${m.label}</a><div class="sub">${m.sub.map(([x, h]) => `<a href="${h}">${x}</a>`).join('')}</div></li>`).join('');
+  const langs = (withLang) => LANG_BTN.map(([k, label]) => `<a href="${langHref(lang, k, file)}"${k === lang ? ' aria-current="true"' : ''}${withLang ? ` lang="${LANGS[k].html}" hreflang="${LANGS[k].html}"` : ''}>${label}</a>`).join('');
+  return `<a class="skip" href="#main">${t.skip}</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="주식회사 해신 홈"><img class="c" src="assets/img/logo.png?v=2" alt="주식회사 해신" width="1115" height="258"><img class="w" src="assets/img/logo-white.png?v=2" alt="" width="1115" height="258"></a>
-    <nav aria-label="주 메뉴"><ul class="gnb">${gnb}</ul></nav>
+    <a class="logo" href="index.html" aria-label="${t.home}"><img class="c" src="assets/img/${L.logo.c}" alt="${L.name}" width="${L.logo.width}" height="258"><img class="w" src="assets/img/${L.logo.w}" alt="" width="${L.logo.width}" height="258"></a>
+    <nav aria-label="${t.mainNav}"><ul class="gnb">${gnb}</ul></nav>
     <div class="util">
-      <div class="lang" aria-label="언어"><a href="index.html" aria-current="true" lang="ko">KOR</a><a href="https://haesin.kr/en/home-en/" lang="en">ENG</a><a href="https://haesin.kr/cn/home-cn/" lang="zh">中文</a></div>
-      <a class="btn primary" href="contact.html">문의하기</a>
-      <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+      <div class="lang" aria-label="${t.langLabel}">${langs(true)}</div>
+      <a class="btn primary" href="contact.html">${t.contact}</a>
+      <button class="menu-btn" type="button" aria-label="${t.menuOpen}" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 <div class="drawer" id="drawer">
   <ul>${drawer}</ul>
   <div class="foot">
-    <a class="btn primary" href="contact.html">B2B·수출 문의하기</a>
-    <div class="lang"><a href="index.html" aria-current="true">KOR</a><a href="https://haesin.kr/en/home-en/">ENG</a><a href="https://haesin.kr/cn/home-cn/">中文</a></div>
+    <a class="btn primary" href="contact.html">${t.drawerContact}</a>
+    <div class="lang">${langs(false)}</div>
   </div>
 </div>`;
 }
 
-const footer = `<footer class="site-foot">
+function footer(lang) {
+  const L = LANGS[lang], t = L.t;
+  const tel = lang === 'ko' ? '070-8065-5175' : '+82-70-8065-5175', fax = lang === 'ko' ? '070-7966-4175' : '+82-70-7966-4175';
+  return `<footer class="site-foot">
   <div class="wrap">
     <div class="top">
-      <a class="logo" href="index.html"><img src="assets/img/logo-white.png?v=2" alt="주식회사 해신" width="1115" height="258"></a>
-      <nav aria-label="바닥 메뉴">${MENU.map(m => `<a href="${m.href}">${m.label}</a>`).join('')}<a href="contact.html">문의하기</a><a href="privacy.html">개인정보처리방침</a></nav>
+      <a class="logo" href="index.html"><img src="assets/img/${L.logo.w}" alt="${L.name}" width="${L.logo.width}" height="258"></a>
+      <nav aria-label="${t.footNav}">${L.menu.map(m => `<a href="${m.href}">${m.label}</a>`).join('')}<a href="contact.html">${t.contact}</a><a href="privacy.html">${t.privacy}</a></nav>
     </div>
     <div class="info">
       <address>
-        <span>주식회사 해신 Haesin Co.,Ltd.</span><span>대표이사 김운봉</span><br>
-        <span>전남광주통합특별시 고흥군 도양읍 도양해안로 442</span><br>
-        <span>Tel. <a href="tel:070-8065-5175">070-8065-5175</a></span><span>Fax. 070-7966-4175</span><span>Email. <a href="mailto:a93308688@nate.com">a93308688@nate.com</a></span>
+        <span>${L.fullName}</span><span>${t.ceo}</span><br>
+        <span>${t.addr}</span><br>
+        <span>Tel. <a href="tel:+82-70-8065-5175">${tel}</a></span><span>Fax. ${fax}</span><span>Email. <a href="mailto:a93308688@nate.com">a93308688@nate.com</a></span>
       </address>
       <div class="sns">
-        <a href="https://www.youtube.com/@%EC%A3%BC%EC%8B%9D%ED%9A%8C%EC%82%AC%ED%95%B4%EC%8B%A0-hs" target="_blank" rel="noopener" aria-label="유튜브">${icon('yt')}</a>
-        <a href="https://blog.naver.com/haesin__" target="_blank" rel="noopener" aria-label="네이버 블로그">${icon('blog')}</a>
-        <a href="https://smartstore.naver.com/koreahs8688" target="_blank" rel="noopener" aria-label="공식 스토어">${icon('store')}</a>
-        <a href="https://pf.kakao.com/_ixaXNb" target="_blank" rel="noopener" aria-label="카카오톡 채널">${icon('chat')}</a>
+        <a href="https://www.youtube.com/@%EC%A3%BC%EC%8B%9D%ED%9A%8C%EC%82%AC%ED%95%B4%EC%8B%A0-hs" target="_blank" rel="noopener" aria-label="${t.yt}">${icon('yt')}</a>
+        <a href="https://blog.naver.com/haesin__" target="_blank" rel="noopener" aria-label="${t.blog}">${icon('blog')}</a>
+        <a href="https://smartstore.naver.com/koreahs8688" target="_blank" rel="noopener" aria-label="${t.store}">${icon('store')}</a>
+        <a href="https://pf.kakao.com/_ixaXNb" target="_blank" rel="noopener" aria-label="${t.kakao}">${icon('chat')}</a>
       </div>
     </div>
     <p class="copy">© 2022-2026 Haesin Co.,Ltd. All Rights Reserved.</p>
   </div>
 </footer>
 <div class="quick">
-  <a class="yt" href="https://www.youtube.com/@%EC%A3%BC%EC%8B%9D%ED%9A%8C%EC%82%AC%ED%95%B4%EC%8B%A0-hs" target="_blank" rel="noopener" aria-label="유튜브 채널"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 6.8v10.4c0 .6.7 1 1.2.7l8.1-5.2c.5-.3.5-1.1 0-1.4l-8.1-5.2c-.5-.3-1.2.1-1.2.7Z"/></svg></a>
-  <a class="tel" href="tel:070-8065-5175" aria-label="전화 문의 070-8065-5175">${icon('phone')}</a>
-  <a class="kakao" href="https://pf.kakao.com/_ixaXNb" target="_blank" rel="noopener" aria-label="카카오톡 상담">${icon('chat')}</a>
+  <a class="yt" href="https://www.youtube.com/@%EC%A3%BC%EC%8B%9D%ED%9A%8C%EC%82%AC%ED%95%B4%EC%8B%A0-hs" target="_blank" rel="noopener" aria-label="${t.ytQuick}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 6.8v10.4c0 .6.7 1 1.2.7l8.1-5.2c.5-.3.5-1.1 0-1.4l-8.1-5.2c-.5-.3-1.2.1-1.2.7Z"/></svg></a>
+  <a class="tel" href="tel:+82-70-8065-5175" aria-label="${t.tel}">${icon('phone')}</a>
+  <a class="kakao" href="https://pf.kakao.com/_ixaXNb" target="_blank" rel="noopener" aria-label="${t.kakaoQuick}">${icon('chat')}</a>
 </div>`;
+}
 
 // ── 줄바꿈 다듬기: 본문 글자에만 적용 (태그·속성·스크립트 제외) ──
 // 가운뎃점 앞뒤로는 줄을 바꾸지 않고, 붙어 다녀야 할 말(1,200만 불 / 볼 수 있다 / 2025년 10월 등)은 묶음
@@ -141,23 +186,27 @@ function fillContent(body) {
     .replace(/\{\{latest:(\w+):(\d+)\}\}/g, (_, b, n) => `<div class="news">${(POSTS[b] || []).slice(0, +n).map(p => cardHtml(p, false)).join('')}</div>`);
 }
 
-function page({ file, title, desc, nav, home, body, ogImage }) {
-  return `<!DOCTYPE html>
-<html lang="ko">
+function page({ file, title, desc, nav, home, body, ogImage, lang = 'ko' }) {
+  const L = LANGS[lang];
+  const url = (lg) => `${SITE_URL}/${LANGS[lg].dir}${file === 'index.html' ? '' : file}`;
+  const alts = lang === 'ko' && !HAS.en.has(file) ? '' : Object.keys(LANGS).filter(k => k === 'ko' || HAS[k].has(file)).map(k => `\n<link rel="alternate" hreflang="${LANGS[k].html}" href="${url(k)}">`).join('');
+  const html = `<!DOCTYPE html>
+<html lang="${L.html}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="theme-color" content="#234293">
-<link rel="canonical" href="${SITE_URL}/${file === 'index.html' ? '' : file}">
+<link rel="canonical" href="${url(lang)}">${alts}
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="주식회사 해신">
+<meta property="og:locale" content="${L.og}">
+<meta property="og:site_name" content="${L.name}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE_URL}${ogImage || '/assets/img/og-image.jpg?v=4'}">${ogImage ? '' : '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="600">'}
-<meta property="og:image:alt" content="주식회사 해신 - 해삼에서 시작하는 해양바이오 기업">
-<meta property="og:url" content="${SITE_URL}/${file === 'index.html' ? '' : file}">
+<meta property="og:image:alt" content="${L.t.ogAlt}">
+<meta property="og:url" content="${url(lang)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
@@ -168,27 +217,41 @@ function page({ file, title, desc, nav, home, body, ogImage }) {
 <link rel="stylesheet" href="assets/css/style.css?v=${VER}">
 </head>
 <body${home ? ' class="is-home"' : ''}>
-${header(nav)}
+${header(nav, lang, file)}
 <main id="main">
 ${body.trim()}
 </main>
-${footer}
+${footer(lang)}
 <script src="assets/js/main.js?v=${VER}"></script>
 </body>
 </html>
 `;
+  // en/·cn/ 폴더 페이지는 공용 파일(사진·CSS·JS·아이콘)을 한 단계 위에서 읽음
+  return L.dir ? html.replace(/((?:src|href)=")(assets\/|favicon\.ico|site\.webmanifest)/g, '$1../$2').replace(/url\((['"]?)assets\//g, 'url($1../assets/') : html;
 }
 
+function readSrc(dir) {
+  return fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.html')).map(f => {
+    const raw = fs.readFileSync(path.join(dir, f), 'utf8');
+    const nl = raw.indexOf('\n');
+    return { f, meta: JSON.parse(raw.slice(0, nl)), body: raw.slice(nl + 1) };
+  }) : [];
+}
+const SRCS = { ko: readSrc(SRC), en: readSrc(path.join(SRC, 'en')), cn: readSrc(path.join(SRC, 'cn')) };
+for (const k of ['en', 'cn']) SRCS[k].forEach(p => HAS[k].add(p.f));
+
 const built = [];
-for (const f of fs.readdirSync(SRC).filter(f => f.endsWith('.html'))) {
-  const raw = fs.readFileSync(path.join(SRC, f), 'utf8');
-  const nl = raw.indexOf('\n');
-  const meta = JSON.parse(raw.slice(0, nl));
-  const body = fillContent(raw.slice(nl + 1)).replace(/\{\{icon:(\w+)\}\}/g, (_, n) => icon(n));
-  const title = meta.home ? '주식회사 해신 | K-수산물의 가치를 끝까지' : `${meta.title} | 주식회사 해신`;
-  fs.writeFileSync(path.join(OUT, f), typo(page({ file: f, title, desc: meta.desc, nav: meta.nav, home: meta.home, body })));
-  built.push(f);
-  console.log('built', f);
+for (const lang of Object.keys(LANGS)) {
+  const L = LANGS[lang];
+  if (L.dir) fs.mkdirSync(path.join(OUT, L.dir), { recursive: true });
+  for (const { f, meta, body: rawBody } of SRCS[lang]) {
+    const body = fillContent(rawBody).replace(/\{\{icon:(\w+)\}\}/g, (_, n) => icon(n));
+    const title = meta.home ? L.homeTitle : `${meta.title} | ${L.name}`;
+    const html = page({ file: f, title, desc: meta.desc, nav: meta.nav, home: meta.home, body, lang });
+    fs.writeFileSync(path.join(OUT, L.dir, f), lang === 'ko' ? typo(html) : html);
+    built.push(L.dir + f);
+  }
+  console.log('built', lang, SRCS[lang].length, 'pages');
 }
 
 // 상세 페이지: 지운 글의 옛 페이지는 먼저 정리
@@ -231,7 +294,7 @@ console.log('built', Object.values(POSTS).flat().filter(p => p.url).length, 'pos
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${built.map(f => `  <url><loc>${SITE_URL}/${f === 'index.html' ? '' : f}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${built.map(f => `  <url><loc>${SITE_URL}/${f.replace(/(^|\/)index\.html$/, '$1')}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nDisallow: /admin/\nSitemap: ${SITE_URL}/sitemap.xml\n`);

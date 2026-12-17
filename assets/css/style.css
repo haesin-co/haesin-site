@@ -527,3 +527,11 @@ html:lang(zh) body { word-break: normal; line-break: strict; }
 html:lang(en) body { word-break: normal; overflow-wrap: break-word; }
 .gnb > li > a, .gnb .sub a, .lang a { white-space: nowrap; }
 @media (max-width:767px){ html:lang(en) .hero h1 { font-size: 31px; line-height: 1.25; } html:lang(en) .hero .btns .btn { padding-left: 18px; padding-right: 18px; } }
+/* 영문·중문 페이지: 국영문 가로형 로고는 두 줄이라 조금 크게 */
+html:not([lang="ko"]) .site-head .logo img { height: 50px; }
+html:not([lang="ko"]) .site-foot .logo img { height: 54px; }
+@media (max-width:1023px){ html:not([lang="ko"]) .site-head .logo img { height: 44px; } }
+/* 중문: 수상명·주소·숫자는 낱말 중간에서 줄이 꺾이지 않게 (띄어쓰기·<wbr> 자리에서만 바꿈) */
+html:lang(zh) .award b, html:lang(zh) .award span, html:lang(zh) .site-foot address span, html:lang(zh) .contact-list span, html:lang(zh) .info td { word-break: keep-all; }
+html:lang(zh) .figs b { white-space: nowrap; }
+html:lang(en) .contact-list b { white-space: nowrap; }

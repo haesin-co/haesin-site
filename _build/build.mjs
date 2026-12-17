@@ -26,7 +26,7 @@ const LANGS = {
       { key: 'rnd', label: 'R&D', href: 'rnd.html', sub: [['Research Institute', 'rnd.html#lab'], ['University Partners', 'rnd.html#partners'], ['Patents & Trademarks', 'rnd.html#ip']] },
       { key: 'news', label: 'Media', href: 'news.html', sub: [['Promotional Video', 'news.html#video'], ['News (Korean)', 'news.html#korean']] },
     ],
-    t: { skip: 'Skip to content', home: 'Haesin Co., Ltd. home', langLabel: 'Language', contact: 'Contact Us', drawerContact: 'B2B & Export Inquiry', menuOpen: 'Open menu', mainNav: 'Main menu', footNav: 'Footer menu', privacy: 'Privacy Policy', ceo: 'CEO Kim Woon-bong', addr: '442 Doyanghaean-ro, Doyang-eup, Goheung-gun, Jeonnam-Gwangju Integrated Special City, Republic of Korea', yt: 'YouTube', blog: 'Naver Blog', store: 'Official Store', kakao: 'KakaoTalk Channel', ytQuick: 'YouTube channel', tel: 'Call +82-70-8065-5175', kakaoQuick: 'KakaoTalk chat', ogAlt: 'Haesin Co., Ltd. - Marine bio company rooted in sea cucumber' },
+    t: { skip: 'Skip to content', home: 'Haesin Co., Ltd. home', langLabel: 'Language', contact: 'Contact Us', drawerContact: 'B2B & Export Inquiry', menuOpen: 'Open menu', mainNav: 'Main menu', footNav: 'Footer menu', privacy: 'Privacy Policy', ceo: 'CEO Kim Woon-bong', addr: '442 Doyanghaean-ro, Doyang-eup, Goheung-gun, Jeonnam-Gwangju Integrated Special City, Republic of&nbsp;Korea', yt: 'YouTube', blog: 'Naver Blog', store: 'Official Store', kakao: 'KakaoTalk Channel', ytQuick: 'YouTube channel', tel: 'Call +82-70-8065-5175', kakaoQuick: 'KakaoTalk chat', ogAlt: 'Haesin Co., Ltd. - Marine bio company rooted in sea cucumber' },
   },
   cn: {
     dir: 'cn/', html: 'zh-CN', og: 'zh_CN', name: '株式会社海神', fullName: '株式会社海神 Haesin Co., Ltd.', homeTitle: '株式会社海神 | 源自海参的海洋生物企业',
@@ -40,9 +40,10 @@ const LANGS = {
   },
 };
 const MENU = LANGS.ko.menu;
-// 로고: 국문 페이지는 국문 가로형, 영문·중문 페이지는 영문 가로형 (공식 로고 PNG)
+// 로고: 국문 페이지는 국문 가로형, 영문·중문 페이지는 국영문 가로형(한국 회사임을 보여 줌). 공식 로고 PNG 기반
 LANGS.ko.logo = { c: 'logo.png?v=2', w: 'logo-white.png?v=2', width: 1115 };
-LANGS.en.logo = LANGS.cn.logo = { c: 'logo-en.png?v=1', w: 'logo-en-white.png?v=1', width: 1563 };
+LANGS.en.logo = LANGS.cn.logo = { c: 'logo-koen.png?v=1', w: 'logo-koen-white.png?v=1', width: 1065, height: 300 };
+LANGS.ko.logo.height = 258;
 const LANG_BTN = [['ko', 'KOR'], ['en', 'ENG'], ['cn', '中文']];
 // 지금 페이지의 다른 언어판 주소 (그 언어에 없는 페이지면 그 언어 첫 화면)
 const HAS = { ko: null, en: new Set(), cn: new Set() };
@@ -85,7 +86,7 @@ function header(nav, lang, file) {
   return `<a class="skip" href="#main">${t.skip}</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="${t.home}"><img class="c" src="assets/img/${L.logo.c}" alt="${L.name}" width="${L.logo.width}" height="258"><img class="w" src="assets/img/${L.logo.w}" alt="" width="${L.logo.width}" height="258"></a>
+    <a class="logo" href="index.html" aria-label="${t.home}"><img class="c" src="assets/img/${L.logo.c}" alt="${L.name}" width="${L.logo.width}" height="${L.logo.height}"><img class="w" src="assets/img/${L.logo.w}" alt="" width="${L.logo.width}" height="${L.logo.height}"></a>
     <nav aria-label="${t.mainNav}"><ul class="gnb">${gnb}</ul></nav>
     <div class="util">
       <div class="lang" aria-label="${t.langLabel}">${langs(true)}</div>
@@ -109,7 +110,7 @@ function footer(lang) {
   return `<footer class="site-foot">
   <div class="wrap">
     <div class="top">
-      <a class="logo" href="index.html"><img src="assets/img/${L.logo.w}" alt="${L.name}" width="${L.logo.width}" height="258"></a>
+      <a class="logo" href="index.html"><img src="assets/img/${L.logo.w}" alt="${L.name}" width="${L.logo.width}" height="${L.logo.height}"></a>
       <nav aria-label="${t.footNav}">${L.menu.map(m => `<a href="${m.href}">${m.label}</a>`).join('')}<a href="contact.html">${t.contact}</a><a href="privacy.html">${t.privacy}</a></nav>
     </div>
     <div class="info">

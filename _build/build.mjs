@@ -155,7 +155,8 @@ function page({ file, title, desc, nav, home, body, ogImage }) {
 <meta property="og:site_name" content="주식회사 해신">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE_URL}${ogImage || '/assets/img/og-share.jpg'}">
+<meta property="og:image" content="${SITE_URL}${ogImage || '/assets/img/og-image.jpg'}">${ogImage ? '' : '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'}
+<meta property="og:image:alt" content="주식회사 해신 - 해삼에서 시작하는 해양바이오 기업">
 <meta property="og:url" content="${SITE_URL}/${file === 'index.html' ? '' : file}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">

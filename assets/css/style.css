@@ -397,8 +397,10 @@ body.menu-open .menu-btn span { background: var(--ink) !important; }
   .brand p { font-size: 13px; }
   .award { padding: 18px; }
   .award b { font-size: 16px; }
-  .hero { min-height: 92svh; align-items: flex-start; }
-  .hero > .wrap { padding-top: calc(var(--head) + 102px); padding-bottom: 0; }
+  /* 모바일: 화면 높이가 아니라 내용 높이에 맞춤 (앱 안 브라우저에서 스크롤 때 주소창이 숨어도 늘어나지 않게). 숫자 띠는 글 아래에 이어 붙임 */
+  .hero { min-height: 0; display: block; }
+  .hero > .wrap { padding-top: calc(var(--head) + 102px); padding-bottom: 64px; }
+  .hero .stats { position: relative; }
   .hero .stats li { padding: 14px 0 14px 14px; }
   .hero .stats li:nth-child(odd) { padding-left: 0; border-left: 0; }
   .hero .stats span { font-size: 12px; }

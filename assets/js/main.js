@@ -24,18 +24,19 @@ var TXT = { ko: { close: '메뉴 닫기', open: '메뉴 열기', video: '해신 
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setMenu(false); closeZoom(); } });
   window.addEventListener('resize', function () { if (window.innerWidth > 1023) setMenu(false); });
 
-  // 첫 화면 동영상: PC·태블릿에서만 불러옴 (모바일은 사진으로 대체해 데이터 절약)
-  var v = document.querySelector('.hero .video[data-yt]');
-  // PC에서 파일을 바로 열면(file://) 유튜브가 재생을 막으므로 사진만 표시
-  if (v && location.protocol.indexOf('http') === 0 && window.matchMedia('(min-width: 768px)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var id = v.getAttribute('data-yt');
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&controls=0&rel=0&playsinline=1&modestbranding=1&disablekb=1&iv_load_policy=3';
-    f.title = TXT.video;
-    f.allow = 'autoplay; encrypted-media';
-    f.tabIndex = -1;
-    f.setAttribute('aria-hidden', 'true');
-    v.appendChild(f);
+  // 첫 화면 동영상: 사이트에 직접 올린 파일 (유튜브를 쓰지 않아 중국에서도 재생). 모바일은 가벼운 파일
+  var v = document.querySelector('.hero .video[data-hero-video]');
+  var me = document.querySelector('script[src*="main.js"]');
+  if (v && me && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var base = me.getAttribute('src').replace(/js\/main\.js.*$/, '');
+    var mv = document.createElement('video');
+    mv.src = base + 'video/' + (window.matchMedia('(max-width: 767px)').matches ? 'hero-m.mp4' : 'hero.mp4');
+    mv.muted = true; mv.loop = true; mv.autoplay = true; mv.playsInline = true;
+    mv.setAttribute('muted', ''); mv.setAttribute('playsinline', ''); mv.setAttribute('preload', 'auto');
+    mv.setAttribute('aria-hidden', 'true'); mv.title = TXT.video;
+    mv.addEventListener('playing', function () { v.classList.add('on'); });
+    v.appendChild(mv);
+    var p = mv.play(); if (p && p.catch) p.catch(function () {});
   }
 
   // 대시보드 크게 보기

@@ -130,7 +130,7 @@ body.menu-open .menu-btn span { background: var(--ink) !important; }
 /* 화면을 꽉 채우고, 유튜브 제목·버튼이 보이지 않도록 살짝 확대 */
 .hero .video iframe { position: absolute; top: 50%; left: 50%; width: max(100cqw, calc(100cqh * 16 / 9)); height: max(100cqh, calc(100cqw * 9 / 16)); max-width: none; transform: translate(-50%, -50%) scale(1.2); border: 0; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,20,52,.78) 0%, rgba(8,20,52,.45) 55%, rgba(8,20,52,.2) 100%), linear-gradient(0deg, rgba(8,20,52,.55), transparent 40%); }
-.hero > .wrap { position: relative; z-index: 1; width: 100%; padding-top: calc(var(--head) + 10px); padding-bottom: max(40px, min(20.5vh, 220px, calc(575px - 44.2vh))); }
+.hero > .wrap { position: relative; z-index: 1; width: 100%; padding-top: calc(var(--head) + 30px); padding-bottom: max(40px, min(20.5vh, 220px, calc(575px - 44.2vh))); }
 .hero h1 { color: #fff; font-size: clamp(38px, 6.2vw, 76px); line-height: 1.32; letter-spacing: -0.03em; }
 .hero p { margin-top: 24px; font-size: clamp(16px, 1.6vw, 20px); max-width: 680px; color: #dce5fa; }
 .hero .btns { margin-top: 36px; }
@@ -398,7 +398,7 @@ body.menu-open .menu-btn span { background: var(--ink) !important; }
   .award b { font-size: 16px; }
   .hero { min-height: 92svh; align-items: flex-start; }
   .hero .video { display: none; }
-  .hero > .wrap { padding-top: calc(var(--head) + 82px); padding-bottom: 0; }
+  .hero > .wrap { padding-top: calc(var(--head) + 102px); padding-bottom: 0; }
   .hero .stats li { padding: 14px 0 14px 14px; }
   .hero .stats li:nth-child(odd) { padding-left: 0; border-left: 0; }
   .hero .stats span { font-size: 12px; }

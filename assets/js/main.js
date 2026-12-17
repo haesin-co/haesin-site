@@ -30,7 +30,7 @@ var TXT = { ko: { close: '메뉴 닫기', open: '메뉴 열기', video: '해신 
   if (v && me && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var base = me.getAttribute('src').replace(/js\/main\.js.*$/, '');
     var mv = document.createElement('video');
-    mv.src = base + 'video/' + (window.matchMedia('(max-width: 767px)').matches ? 'hero-m.mp4' : 'hero.mp4');
+    mv.src = base + 'video/' + (window.matchMedia('(max-width: 767px)').matches ? 'hero-m.mp4?v=2' : 'hero.mp4?v=2');
     mv.muted = true; mv.loop = true; mv.autoplay = true; mv.playsInline = true;
     mv.setAttribute('muted', ''); mv.setAttribute('playsinline', ''); mv.setAttribute('preload', 'auto');
     mv.setAttribute('aria-hidden', 'true'); mv.title = TXT.video;

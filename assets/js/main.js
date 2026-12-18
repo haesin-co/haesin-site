@@ -24,6 +24,17 @@ var TXT = { ko: { close: '메뉴 닫기', open: '메뉴 열기', video: '해신 
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setMenu(false); closeZoom(); } });
   window.addEventListener('resize', function () { if (window.innerWidth > 1023) setMenu(false); });
 
+  // 모바일 상단 국기 버튼: 눌러서 언어 목록 열고 닫기
+  var lm = document.querySelector('.lang-m');
+  if (lm) {
+    var lmb = lm.querySelector('.lang-m-btn');
+    var setLang = function (open) { lm.classList.toggle('open', open); lmb.setAttribute('aria-expanded', open); };
+    lmb.addEventListener('click', function (e) { e.stopPropagation(); setLang(!lm.classList.contains('open')); if (lm.classList.contains('open')) setMenu(false); });
+    document.addEventListener('click', function (e) { if (!lm.contains(e.target)) setLang(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setLang(false); });
+    btn.addEventListener('click', function () { setLang(false); });
+  }
+
   // 첫 화면 동영상: 사이트에 직접 올린 파일 (유튜브를 쓰지 않아 중국에서도 재생). 모바일은 가벼운 파일
   var v = document.querySelector('.hero .video[data-hero-video]');
   var me = document.querySelector('script[src*="main.js"]');

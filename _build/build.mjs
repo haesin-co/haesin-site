@@ -53,6 +53,17 @@ function langHref(from, to, file) {
   return up + LANGS[to].dir + f;
 }
 
+// 모바일 상단 언어 선택용 국기 (그림 파일 없이 SVG로)
+const star = (cx, cy, r, rot = 0) => { const pts = []; for (let i = 0; i < 10; i++) { const a = (rot - 90 + i * 36) * Math.PI / 180, rr = i % 2 ? r * 0.382 : r; pts.push((cx + rr * Math.cos(a)).toFixed(2) + ',' + (cy + rr * Math.sin(a)).toFixed(2)); } return '<polygon fill="#ffde00" points="' + pts.join(' ') + '"/>'; };
+const gwae = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})" fill="#000"><rect x="-2.3" y="-2.6" width="1" height="5.2"/><rect x="-.5" y="-2.6" width="1" height="5.2"/><rect x="1.3" y="-2.6" width="1" height="5.2"/></g>`;
+const FLAG = {
+  ko: '<rect width="36" height="24" fill="#fff"/><g transform="translate(18 12) rotate(33.69)"><path fill="#cd2e3a" d="M-6 0A6 6 0 0 1 6 0A3 3 0 0 1 0 0A3 3 0 0 0-6 0Z"/><path fill="#0047a0" d="M-6 0A6 6 0 0 0 6 0A3 3 0 0 1 0 0A3 3 0 0 0-6 0Z"/></g>' + gwae(8.6, 5.7, 33.69) + gwae(27.4, 18.3, 33.69) + gwae(27.4, 5.7, -33.69) + gwae(8.6, 18.3, -33.69),
+  en: '<rect width="36" height="24" fill="#fff"/>' + Array.from({ length: 7 }, (_, i) => `<rect y="${(i * 2 * 24 / 13).toFixed(2)}" width="36" height="${(24 / 13).toFixed(2)}" fill="#b22234"/>`).join('') + '<rect width="15" height="12.92" fill="#3c3b6e"/>' + [[2.5,2.2],[6,2.2],[9.5,2.2],[13,2.2],[4.2,4.6],[7.7,4.6],[11.2,4.6],[2.5,7],[6,7],[9.5,7],[13,7],[4.2,9.4],[7.7,9.4],[11.2,9.4],[2.5,11.2],[6,11.2],[9.5,11.2],[13,11.2]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".55" fill="#fff"/>`).join(''),
+  cn: '<rect width="36" height="24" fill="#de2910"/>' + star(6, 6, 3.6) + star(12, 2.4, 1.2, 23) + star(14.4, 4.8, 1.2, 45) + star(14.4, 8.4, 1.2, 70) + star(12, 10.8, 1.2, 20),
+};
+const flag = (k) => `<svg class="flag" viewBox="0 0 36 24" aria-hidden="true">${FLAG[k]}</svg>`;
+const LANG_NAME = { ko: '한국어', en: 'English', cn: '中文' };
+
 const ICONS = {
   wave: '<path d="M3 15c2 0 2-2 4.5-2S10 15 12 15s2-2 4.5-2S19 15 21 15M3 19c2 0 2-2 4.5-2S10 19 12 19s2-2 4.5-2S19 19 21 19M12 3c-2.5 3-4 5-4 7a4 4 0 0 0 8 0c0-2-1.5-4-4-7Z"/>',
   factory: '<path d="M3 21V10l6 3V10l6 3V6h6v15H3ZM7 17h2M12 17h2M17 17h1"/>',
@@ -91,6 +102,10 @@ function header(nav, lang, file) {
     <div class="util">
       <div class="lang" aria-label="${t.langLabel}">${langs(true)}</div>
       <a class="btn primary" href="contact.html">${t.contact}</a>
+      <div class="lang-m">
+        <button class="lang-m-btn" type="button" aria-label="${t.langLabel}" aria-expanded="false" aria-haspopup="true">${flag(lang)}<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="lang-m-list">${LANG_BTN.map(([k]) => `<li><a href="${langHref(lang, k, file)}"${k === lang ? ' aria-current="true"' : ''} lang="${LANGS[k].html}" hreflang="${LANGS[k].html}">${flag(k)}<span>${LANG_NAME[k]}</span></a></li>`).join('')}</ul>
+      </div>
       <button class="menu-btn" type="button" aria-label="${t.menuOpen}" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
     </div>
   </div>

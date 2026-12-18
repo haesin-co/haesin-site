@@ -537,3 +537,42 @@ html:not([lang="ko"]) .site-foot .logo img { height: 54px; }
 html:lang(zh) .award b, html:lang(zh) .award span, html:lang(zh) .site-foot address span, html:lang(zh) .contact-list span, html:lang(zh) .info td { word-break: keep-all; }
 html:lang(zh) .figs b { white-space: nowrap; }
 html:lang(en) .contact-list b { white-space: nowrap; }
+
+/* ===== 메인 페이지 모션 (움직임 줄이기 설정을 켠 사용자에게는 나오지 않음) ===== */
+@keyframes hx-rise { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+@keyframes hx-sweep { from { transform: translateX(-100%); } to { transform: translateX(400%); } }
+@keyframes hx-drift { 0% { transform: translate(-10%, -10%) scale(1); } 50% { transform: translate(15%, 10%) scale(1.25); } 100% { transform: translate(-10%, -10%) scale(1); } }
+@keyframes hx-shine { 0%, 60% { transform: translateX(-120%) skewX(-20deg); } 100% { transform: translateX(320%) skewX(-20deg); } }
+.hero .stats b, .figs b { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) {
+  /* 첫 화면: 글·버튼·숫자 띠가 차례로 떠오름 */
+  .hero > .wrap > * { animation: hx-rise 1s cubic-bezier(.2,.7,.2,1) both; }
+  .hero > .wrap > :nth-child(2) { animation-delay: .18s; }
+  .hero > .wrap > :nth-child(3) { animation-delay: .36s; }
+  .hero .stats li { animation: hx-rise .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hero .stats li:nth-child(1) { animation-delay: .55s; }
+  .hero .stats li:nth-child(2) { animation-delay: .67s; }
+  .hero .stats li:nth-child(3) { animation-delay: .79s; }
+  .hero .stats li:nth-child(4) { animation-delay: .91s; }
+  /* 숫자 띠 윗선에 빛이 흐름 */
+  .hero .stats { overflow: hidden; }
+  .hero .stats::before { content: ""; position: absolute; top: -1px; left: 0; width: 25%; height: 2px; background: linear-gradient(90deg, transparent, rgba(140,200,255,.9), #fff, rgba(140,200,255,.9), transparent); animation: hx-sweep 5s linear infinite; }
+  /* 스크롤하면 내용이 아래에서 떠오름 */
+  .mo .rv { opacity: 0; transform: translateY(44px); transition: opacity 1s cubic-bezier(.2,.7,.2,1) var(--d, 0s), transform 1s cubic-bezier(.2,.7,.2,1) var(--d, 0s); }
+  .mo .rv.in { opacity: 1; transform: none; }
+  .mo .rv.zoom-in { transform: translateY(30px) scale(.96); }
+  .mo .rv.zoom-in.in { transform: none; }
+  .mo .split > .photo.rv img { transform: scale(1.18); transition: transform 1.8s cubic-bezier(.2,.7,.2,1) var(--d, 0s); }
+  .mo .split > .photo.rv.in img { transform: none; }
+  /* 파란 구역: 빛이 천천히 흐름 */
+  .hero ~ .band.blue, .hero ~ .band.dark { position: relative; overflow: hidden; }
+  .hero ~ .band.blue > .wrap, .hero ~ .band.dark > .wrap { position: relative; z-index: 1; }
+  .hero ~ .band.blue::before, .hero ~ .band.dark::before { content: ""; position: absolute; width: 70vw; height: 70vw; max-width: 900px; max-height: 900px; top: -20%; right: -15%; border-radius: 50%; background: radial-gradient(circle, rgba(120,175,255,.28), transparent 65%); animation: hx-drift 16s ease-in-out infinite; pointer-events: none; }
+  .hero ~ .band.dark::before { right: auto; left: -20%; background: radial-gradient(circle, rgba(80,130,255,.18), transparent 65%); animation-duration: 20s; }
+  /* 강조 수상 카드·상담 배너에 반짝임 */
+  .award.hl, .cta { position: relative; overflow: hidden; }
+  .award.hl::after, .cta::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 30%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent); animation: hx-shine 4.5s ease-in-out infinite; pointer-events: none; }
+  .award.hl:nth-child(2)::after { animation-delay: .6s; }
+  .cta::after { animation-duration: 6s; }
+  .cta > * { position: relative; z-index: 1; }
+}

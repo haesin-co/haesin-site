@@ -39,6 +39,52 @@ var TXT = { ko: { close: '메뉴 닫기', open: '메뉴 열기', video: '해신 
     var p = mv.play(); if (p && p.catch) p.catch(function () {});
   }
 
+  // 메인 페이지 모션: 숫자가 올라가고, 스크롤하면 내용이 차례로 떠오름
+  var hero = document.querySelector('.hero');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (hero && !calm && 'IntersectionObserver' in window) {
+    // 숫자 세기 (연도·숫자 없는 글은 그대로)
+    var countUp = function (el, wait) {
+      var t = el.textContent, m = t.match(/\d[\d,]*(\.\d+)?/);
+      if (!m || /^(19|20)\d\d$/.test(m[0])) return;
+      var end = parseFloat(m[0].replace(/,/g, '')), dec = m[1] ? m[1].length - 1 : 0, comma = m[0].indexOf(',') > -1;
+      var fmt = function (n) { var s = n.toFixed(dec); if (comma) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); return t.slice(0, m.index) + s + t.slice(m.index + m[0].length); };
+      el.textContent = fmt(0);
+      setTimeout(function () {
+        var t0 = null, dur = 1800;
+        requestAnimationFrame(function step(ts) { if (!t0) t0 = ts; var k = Math.min((ts - t0) / dur, 1), e = 1 - Math.pow(1 - k, 4); el.textContent = k < 1 ? fmt(end * e) : t; if (k < 1) requestAnimationFrame(step); });
+      }, wait || 0);
+    };
+    hero.querySelectorAll('.stats b').forEach(function (b, i) { countUp(b, 650 + i * 120); });
+
+    document.documentElement.classList.add('mo');
+    var groups = [['.head', 0], ['.split > *', .15], ['.chain > a', .12], ['.figs > li', .1], ['.grid > li', .12], ['.brands > .brand', .1], ['.awards > .award', .1], ['.certs > li', .04], ['.news > *', .12], ['.cta', 0], ['.shot', 0], ['.cap', 0]];
+    var items = [];
+    groups.forEach(function (g) {
+      document.querySelectorAll('.hero ~ .band').forEach(function (sec) {
+        sec.querySelectorAll(g[0]).forEach(function (el, i) {
+          if (el.classList.contains('rv')) return;
+          el.classList.add('rv');
+          if (/chain|brand|award|shot|cta/.test(g[0])) el.classList.add('zoom-in');
+          el.style.setProperty('--d', (i * g[1]).toFixed(2) + 's');
+          items.push(el);
+        });
+      });
+    });
+    var ro = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target, d = parseFloat(el.style.getPropertyValue('--d')) || 0;
+        ro.unobserve(el);
+        el.classList.add('in');
+        if (el.parentNode.classList.contains('figs')) countUp(el.querySelector('b'), 200 + d * 1000);
+        // 끝나면 원래 마우스 효과가 다시 동작하도록 정리
+        setTimeout(function () { el.classList.remove('rv', 'in', 'zoom-in'); el.style.removeProperty('--d'); }, 2200 + d * 1000);
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    items.forEach(function (el) { ro.observe(el); });
+  }
+
   // 대시보드 크게 보기
   var zoom = document.querySelector('.zoom');
   function closeZoom() { if (zoom) zoom.classList.remove('on'); }

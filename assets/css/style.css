@@ -713,3 +713,4 @@ body.menu-open .lang-m-btn { background: #fff !important; border-color: var(--li
 }
 .tr-cup img { filter: none; }
 @media (min-width: 768px) { .tr-panel { gap: 96px; } }
+@media (min-width: 768px) { .tr-panel .tr-info { max-width: 640px; } }

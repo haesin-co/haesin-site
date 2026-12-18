@@ -620,3 +620,11 @@ body.menu-open .lang-m-btn { background: #fff !important; border-color: var(--li
   .lang-m { display: block; margin-left: auto; }
   .util .menu-btn { margin-left: 6px; }
 }
+
+/* 사진 슬라이드 (메인 회사 소개 사진) */
+.slides { position: relative; }
+.slides > img { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
+.slides > img.on { opacity: 1; z-index: 1; }
+.slides .dots { position: absolute; left: 0; right: 0; bottom: 14px; z-index: 2; display: flex; justify-content: center; gap: 8px; }
+.slides .dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 999px; background: rgba(255,255,255,.55); box-shadow: 0 1px 4px rgba(0,0,0,.25); cursor: pointer; transition: width .3s, background .3s; }
+.slides .dots button[aria-current] { width: 24px; background: #fff; }

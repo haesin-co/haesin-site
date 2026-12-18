@@ -583,7 +583,7 @@ html:lang(en) .contact-list b { white-space: nowrap; }
 .awlist { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); font-size: 15px; }
 .awlist th { text-align: left; padding: 13px 14px; background: var(--soft); color: var(--ink); font-size: 14px; font-weight: 700; border-bottom: 1px solid var(--line); }
 .awlist td { padding: 15px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.awlist td:first-child { width: 120px; white-space: nowrap; color: var(--blue); font-weight: 700; font-variant-numeric: tabular-nums; }
+.awlist td:first-child { width: 100px; white-space: nowrap; color: var(--blue); font-weight: 700; font-variant-numeric: tabular-nums; }
 .awlist td:nth-child(2) { color: var(--ink); font-weight: 600; }
 .awlist td:last-child { width: 32%; color: var(--muted); }
 .awlist tbody tr:hover { background: var(--soft); }

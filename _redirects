@@ -24,3 +24,4 @@
 /20* /news 301
 /wp-content/* / 301
 /wp-admin/* /admin/ 301
+/news-notice-20261215-smart-system* /news 301

@@ -135,8 +135,8 @@ function footer(lang) {
       </address>
       <div class="sns">
         <a href="https://www.youtube.com/@%EC%A3%BC%EC%8B%9D%ED%9A%8C%EC%82%AC%ED%95%B4%EC%8B%A0-hs" target="_blank" rel="noopener" aria-label="${t.yt}">${icon('yt')}</a>
-        <a href="https://blog.naver.com/haesin__" target="_blank" rel="noopener" aria-label="${t.blog}">${icon('blog')}</a>
         <a href="https://pf.kakao.com/_ixaXNb" target="_blank" rel="noopener" aria-label="${t.kakao}">${icon('chat')}</a>
+        <a href="https://blog.naver.com/haesin__" target="_blank" rel="noopener" aria-label="${t.blog}">${icon('blog')}</a>
         <a href="https://smartstore.naver.com/koreahs8688" target="_blank" rel="noopener" aria-label="${t.store}">${icon('store')}</a>
       </div>
     </div>
@@ -145,8 +145,8 @@ function footer(lang) {
 </footer>
 <div class="quick">
   <a class="yt" href="https://www.youtube.com/@%EC%A3%BC%EC%8B%9D%ED%9A%8C%EC%82%AC%ED%95%B4%EC%8B%A0-hs" target="_blank" rel="noopener" aria-label="${t.ytQuick}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 6.8v10.4c0 .6.7 1 1.2.7l8.1-5.2c.5-.3.5-1.1 0-1.4l-8.1-5.2c-.5-.3-1.2.1-1.2.7Z"/></svg></a>
-  <a class="blog" href="https://blog.naver.com/haesin__" target="_blank" rel="noopener" aria-label="${t.blog}"><span aria-hidden="true">blog</span></a>
   <a class="kakao" href="https://pf.kakao.com/_ixaXNb" target="_blank" rel="noopener" aria-label="${t.kakaoQuick}">${icon('chat')}</a>
+  <a class="blog" href="https://blog.naver.com/haesin__" target="_blank" rel="noopener" aria-label="${t.blog}"><span aria-hidden="true">blog</span></a>
   <a class="store" href="https://smartstore.naver.com/koreahs8688" target="_blank" rel="noopener" aria-label="${t.store}">${icon('store')}</a>
 </div>`;
 }

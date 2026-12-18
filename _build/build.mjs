@@ -64,6 +64,28 @@ const FLAG = {
 const flag = (k) => `<svg class="flag" viewBox="0 0 36 24" aria-hidden="true">${FLAG[k]}</svg>`;
 const LANG_NAME = { ko: '한국어', en: 'English', cn: '中文' };
 
+
+// ───────── 주요 수상 (공 버튼 + 트로피/상장) : _build/trophy.json 한 곳에서 관리 ─────────
+const TROPHY = JSON.parse(fs.readFileSync(new URL('./trophy.json', import.meta.url), 'utf8')).items;
+const TR_ICON = {
+  tower: '<svg viewBox="0 0 120 160" aria-hidden="true"><rect x="26" y="140" width="68" height="16" rx="3" fill="#1b2c63"/><rect x="36" y="126" width="48" height="16" rx="2" fill="url(#tr-g)"/><polygon points="47,126 73,126 66,46 54,46" fill="url(#tr-g)"/><polygon points="60,46 66,46 73,126 60,126" fill="#000" opacity=".12"/><circle cx="60" cy="30" r="17" fill="url(#tr-g)"/><ellipse cx="60" cy="30" rx="7.5" ry="17" fill="none" stroke="#a86b0c" stroke-width="2"/><path d="M43 30h34M46 21h28M46 39h28" stroke="#a86b0c" stroke-width="2" fill="none"/></svg>',
+  cup: '<svg viewBox="0 0 120 160" aria-hidden="true"><path d="M34 40H18c0 26 10 36 22 38M86 40h16c0 26-10 36-22 38" fill="none" stroke="url(#tr-g)" stroke-width="7" stroke-linecap="round"/><path d="M30 28h60v30c0 26-14 40-30 40S30 84 30 58z" fill="url(#tr-g)"/><path d="M60 28h30v30c0 26-14 40-30 40z" fill="#000" opacity=".1"/><polygon points="60,42 64.5,52 75,53 67,60 69.5,70.5 60,65 50.5,70.5 53,60 45,53 55.5,52" fill="#fff6d6"/><rect x="54" y="98" width="12" height="18" fill="url(#tr-g)"/><rect x="38" y="114" width="44" height="10" rx="2" fill="url(#tr-g)"/><rect x="30" y="124" width="60" height="22" rx="3" fill="#1b2c63"/><rect x="44" y="131" width="32" height="8" rx="1" fill="url(#tr-g)" opacity=".85"/></svg>',
+  medal: '<svg viewBox="0 0 120 160" aria-hidden="true"><polygon points="38,8 60,8 74,66 54,72" fill="#234293"/><polygon points="82,8 60,8 46,66 66,72" fill="#4a6fd1"/><circle cx="60" cy="104" r="40" fill="url(#tr-g)"/><circle cx="60" cy="104" r="30" fill="none" stroke="#a86b0c" stroke-width="3"/><path d="M60 104m-40 0a40 40 0 0 0 80 0" fill="#000" opacity=".08"/><polygon points="60,84 65.5,96 79,97.5 69,106.5 72,120 60,113 48,120 51,106.5 41,97.5 54.5,96" fill="#fff6d6"/></svg>',
+  cert: '<svg viewBox="0 0 120 160" aria-hidden="true"><rect x="14" y="20" width="92" height="124" rx="4" fill="url(#tr-g)"/><rect x="22" y="28" width="76" height="108" rx="2" fill="#fffdf5"/><rect x="26" y="32" width="68" height="100" rx="1" fill="none" stroke="#d9b04a" stroke-width="1.5"/><rect x="40" y="44" width="40" height="7" rx="2" fill="#234293"/><path d="M34 62h52M34 72h52M34 82h52M34 92h36" stroke="#c9cfdc" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="114" r="11" fill="#c8342d"/><circle cx="80" cy="114" r="7" fill="none" stroke="#f3b3ae" stroke-width="1.5"/></svg>',
+};
+const TR_LABEL = { ko: '주요 수상', en: 'Major awards', cn: '主要荣誉' };
+function trophyHtml(lang) {
+  const defs = '<svg class="tr-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="tr-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b3"/><stop offset=".45" stop-color="#f2c14e"/><stop offset="1" stop-color="#c98a14"/></linearGradient></defs></svg>';
+  const picks = TROPHY.map((a, i) => `<button type="button" role="tab" id="tr-t${i}" aria-controls="tr-p${i}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}><span class="tr-ball">${TR_ICON[a.shape] || TR_ICON.cup}</span><em>${a[lang][0]}</em></button>`).join('');
+  const panels = TROPHY.map((a, i) => {
+    const [, kind, year, title, sub] = a[lang];
+    const art = a.img ? `<img src="${a.img}" alt="" loading="lazy">` : (TR_ICON[a.shape] || TR_ICON.cup);
+    const cls = a.shape === 'cert' ? ' is-cert' : '';
+    return `<div class="tr-panel${cls}" role="tabpanel" id="tr-p${i}" aria-labelledby="tr-t${i}"${i ? ' hidden' : ''}><div class="tr-stage"><i class="tr-glow"></i><span class="tr-cup">${art}<i class="tr-shine"></i></span><i class="tr-spark s1"></i><i class="tr-spark s2"></i><i class="tr-spark s3"></i></div><div class="tr-info"><p class="tr-kind">${kind} · ${year}</p><h3>${title}</h3><p>${sub}</p></div></div>`;
+  }).join('');
+  return `<div class="trophy" data-trophy>${defs}<div class="tr-picks" role="tablist" aria-label="${TR_LABEL[lang]}">${picks}</div><div class="tr-panels">${panels}</div></div>`;
+}
+
 const ICONS = {
   wave: '<path d="M3 15c2 0 2-2 4.5-2S10 15 12 15s2-2 4.5-2S19 15 21 15M3 19c2 0 2-2 4.5-2S10 19 12 19s2-2 4.5-2S19 19 21 19M12 3c-2.5 3-4 5-4 7a4 4 0 0 0 8 0c0-2-1.5-4-4-7Z"/>',
   factory: '<path d="M3 21V10l6 3V10l6 3V6h6v15H3ZM7 17h2M12 17h2M17 17h1"/>',
@@ -262,7 +284,7 @@ for (const lang of Object.keys(LANGS)) {
   const L = LANGS[lang];
   if (L.dir) fs.mkdirSync(path.join(OUT, L.dir), { recursive: true });
   for (const { f, meta, body: rawBody } of SRCS[lang]) {
-    const body = fillContent(rawBody).replace(/\{\{icon:(\w+)\}\}/g, (_, n) => icon(n));
+    const body = fillContent(rawBody).replace(/\{\{icon:(\w+)\}\}/g, (_, n) => icon(n)).replace('{{trophy}}', () => trophyHtml(lang));
     const title = meta.home ? L.homeTitle : `${meta.title} | ${L.name}`;
     const html = page({ file: f, title, desc: meta.desc, nav: meta.nav, home: meta.home, body, lang });
     fs.writeFileSync(path.join(OUT, L.dir, f), lang === 'ko' ? typo(html) : html);

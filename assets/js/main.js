@@ -177,3 +177,31 @@ var TXT = { ko: { close: '메뉴 닫기', open: '메뉴 열기', video: '해신 
     });
   }
 })();
+
+// 메인 주요 수상: 공 버튼을 누르면 해당 트로피·내역 표시 (가만히 두면 4초마다 다음 상)
+(function () {
+  var box = document.querySelector('[data-trophy]'); if (!box) return;
+  var tabs = [].slice.call(box.querySelectorAll('[role="tab"]'));
+  var panels = [].slice.call(box.querySelectorAll('[role="tabpanel"]'));
+  var cur = 0, timer = null;
+  function show(i, focus) {
+    cur = (i + tabs.length) % tabs.length;
+    tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === cur); t.tabIndex = k === cur ? 0 : -1; });
+    panels.forEach(function (p, k) { p.hidden = k !== cur; });
+    if (focus) tabs[cur].focus();
+  }
+  function stop() { clearInterval(timer); timer = null; }
+  tabs.forEach(function (t, k) { t.addEventListener('click', function () { stop(); show(k); }); });
+  box.querySelector('[role="tablist"]').addEventListener('keydown', function (e) {
+    var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (d) { e.preventDefault(); stop(); show(cur + d, true); }
+  });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function start() { if (!timer) timer = setInterval(function () { show(cur + 1); }, 4000); }
+  var touched = false;
+  box.addEventListener('pointerdown', function () { touched = true; });
+  box.addEventListener('mouseenter', stop);
+  box.addEventListener('mouseleave', function () { if (!touched) start(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !touched) start(); else stop(); }); }).observe(box);
+  else start();
+})();

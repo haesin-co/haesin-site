@@ -1,0 +1,11 @@
+{
+  "_설명": "메인과 인증·수상 페이지의 '주요 수상' (공 버튼 + 트로피/상장). shape: tower(수출의 탑)·cup(트로피)·medal(메달)·cert(상장). img를 넣으면 그림 대신 그 이미지를 씀 (예: /assets/img/awards/1200.png). type은 img일 때 trophy 또는 cert.",
+  "items": [
+    { "shape": "tower", "img": "", "ko": ["1,200만 불", "수출의 탑", "2026", "1,200만 불 수출의 탑", "전남광주통합특별시 농림축수산 수출의 탑"], "en": ["$12M", "Export Tower", "2026", "USD 12 Million Export&nbsp;Tower", "Jeonnam-Gwangju Agri-Livestock-Fisheries Export Tower"], "cn": ["1,200万美元", "出口塔", "2026", "1,200万美元出口塔", "全南光州统合特别市 农林畜水产出口塔"] },
+    { "shape": "tower", "img": "", "ko": ["700만 불", "수출의 탑", "2026", "700만 불 수출의 탑", "제63회 무역의 날"], "en": ["$7M", "Export Tower", "2026", "USD 7 Million Export&nbsp;Tower", "63rd Trade Day"], "cn": ["700万美元", "出口塔", "2026", "700万美元出口塔", "第63届贸易日"] },
+    { "shape": "cup", "img": "", "ko": ["국무총리", "정부 포상", "2026", "국무총리 표창", "벤처창업진흥 유공"], "en": ["Prime Minister", "Government Commendation", "2026", "Prime Minister's Commendation", "Venture &amp; Startup Promotion&nbsp;Merit"], "cn": ["国务总理", "政府表彰", "2026", "国务总理表彰", "风险创业振兴有功"] },
+    { "shape": "cert", "img": "", "ko": ["산업통상부", "정부 포상", "2026", "산업통상부 장관 표창", "수출 진흥 유공"], "en": ["Minister of Trade", "Government Commendation", "2026", "Minister of Trade and Industry Commendation", "Export Promotion&nbsp;Merit"], "cn": ["产业通商部", "政府表彰", "2026", "产业通商部长官表彰", "出口振兴有功"] },
+    { "shape": "medal", "img": "", "ko": ["해양수산부", "정부 포상", "2026", "해양수산부 장관상", "해양수산 창업콘테스트 최우수상"], "en": ["Ministry of Oceans", "Government Award", "2026", "Minister of Oceans and Fisheries Award", "Ocean &amp; Fisheries Startup Contest, Grand&nbsp;Prize"], "cn": ["海洋水产部", "政府奖项", "2026", "海洋水产部长官奖", "海洋水产创业大赛 最优秀奖"] },
+    { "shape": "tower", "img": "", "ko": ["500만 불", "수출의 탑", "2025", "500만 불 수출의 탑", "무역의 날"], "en": ["$5M", "Export Tower", "2025", "USD 5 Million Export&nbsp;Tower", "Trade Day"], "cn": ["500万美元", "出口塔", "2025", "500万美元出口塔", "贸易日"] }
+  ]
+}

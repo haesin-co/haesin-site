@@ -25,3 +25,5 @@
 /wp-content/* / 301
 /wp-admin/* /admin/ 301
 /news-notice-20261215-smart-system* /news 301
+/news-press-20261001-saemangeum* /news 301
+/news-press-20261207-export-towers* /news 301

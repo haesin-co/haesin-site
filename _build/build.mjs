@@ -134,6 +134,9 @@ function footer(lang) {
         <span>Tel. <a href="tel:+82-70-8065-5175">${tel}</a></span><span>Fax. ${fax}</span><span>Email. <a href="mailto:a93308688@nate.com">a93308688@nate.com</a></span>
       </address>
       <div class="sns">
+        <a href="https://www.youtube.com/@%EC%A3%BC%EC%8B%9D%ED%9A%8C%EC%82%AC%ED%95%B4%EC%8B%A0-hs" target="_blank" rel="noopener" aria-label="${t.yt}">${icon('yt')}</a>
+        <a href="https://blog.naver.com/haesin__" target="_blank" rel="noopener" aria-label="${t.blog}">${icon('blog')}</a>
+        <a href="https://pf.kakao.com/_ixaXNb" target="_blank" rel="noopener" aria-label="${t.kakao}">${icon('chat')}</a>
         <a href="https://smartstore.naver.com/koreahs8688" target="_blank" rel="noopener" aria-label="${t.store}">${icon('store')}</a>
       </div>
     </div>

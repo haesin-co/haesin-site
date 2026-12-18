@@ -192,6 +192,14 @@ var TXT = { ko: { close: '메뉴 닫기', open: '메뉴 열기', video: '해신 
   }
   function stop() { clearInterval(timer); timer = null; }
   tabs.forEach(function (t, k) { t.addEventListener('click', function () { stop(); show(k); }); });
+  // PC(마우스): 버튼에 올리기만 해도 아래 내용 전환 (스쳐 지나갈 때 깜빡임 방지로 0.12초 대기)
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var hov = null;
+    tabs.forEach(function (t, k) {
+      t.addEventListener('mouseenter', function () { clearTimeout(hov); hov = setTimeout(function () { stop(); if (k !== cur) show(k); }, 120); });
+      t.addEventListener('mouseleave', function () { clearTimeout(hov); });
+    });
+  }
   box.querySelector('[role="tablist"]').addEventListener('keydown', function (e) {
     var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
     if (d) { e.preventDefault(); stop(); show(cur + d, true); }

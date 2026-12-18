@@ -146,7 +146,9 @@ var TXT = { ko: { close: '메뉴 닫기', open: '메뉴 열기', video: '해신 
           tabs.forEach(function (a) { a.removeAttribute('aria-current'); });
           var a = map[en.target.id];
           a.setAttribute('aria-current', 'true');
-          a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          // 탭 줄만 옆으로 밀어 현재 탭이 보이게 (scrollIntoView는 페이지 스크롤을 멈춰 세우므로 쓰지 않음)
+          var ul = a.closest('ul');
+          if (ul && ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: a.offsetLeft - (ul.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
         }
       });
     }, { rootMargin: '-40% 0px -55% 0px' });

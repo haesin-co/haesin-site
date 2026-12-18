@@ -186,12 +186,15 @@ function typo(html) {
 
 // ── 홍보센터 글: 목록·카드·상세 페이지 ──
 const POSTS = loadPosts(OUT);
+// 글 제목: " | " 로 나누면 화면에서 두 줄로 (창 제목·이전/다음 글에서는 한 줄)
+const tHtml = (t) => String(t).split(/\s*\|\s*/).map(esc).join('<br>');
+const tText = (t) => String(t).split(/\s*\|\s*/).join(' · ');
 const rowHtml = (p) => {
-  const inner = `<span class="tag">${esc(p.tag)}</span><h3>${esc(p.title)}</h3><time datetime="${esc(p.date)}">${showDate(p.date)}</time>`;
+  const inner = `<span class="tag">${esc(p.tag)}</span><h3>${tHtml(p.title)}</h3><time datetime="${esc(p.date)}">${showDate(p.date)}</time>`;
   return p.url ? `<li><a href="${p.url}">${inner}</a></li>` : `<li><div class="row">${inner}</div></li>`;
 };
 const cardHtml = (p, withSummary) => {
-  const inner = `${p.thumbnail ? `<figure class="thumb"><img src="${esc(p.thumbnail)}" alt="" loading="lazy"></figure>` : ''}<span class="tag">${esc(p.tag)}</span><h3>${esc(p.title)}</h3>${withSummary && p.summary ? `<p>${esc(p.summary)}</p>` : ''}<time datetime="${esc(p.date)}">${showDate(p.date)}</time>`;
+  const inner = `${p.thumbnail ? `<figure class="thumb"><img src="${esc(p.thumbnail)}" alt="" loading="lazy"></figure>` : ''}<span class="tag">${esc(p.tag)}</span><h3>${tHtml(p.title)}</h3>${withSummary && p.summary ? `<p>${esc(p.summary)}</p>` : ''}<time datetime="${esc(p.date)}">${showDate(p.date)}</time>`;
   return p.url ? `<a href="${p.url}">${inner}</a>` : `<div class="item">${inner}</div>`;
 };
 const empty = '<p class="empty">등록된 글이 없습니다.</p>';
@@ -279,12 +282,12 @@ for (const [board, list] of Object.entries(POSTS)) {
     const older = list.slice(i + 1).find(x => x.url);
     const plain = p.body.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[#>*_`-]/g, '').replace(/\s+/g, ' ').trim();
     const desc = p.summary || plain.slice(0, 110) || `${BOARDS[board].label} | 주식회사 해신`;
-    const nav = (q, label) => q ? `<a href="${q.url}"><span>${label}</span><b>${esc(q.title)}</b></a>` : `<span class="none"><span>${label}</span><b>${label === '이전 글' ? '이전 글이 없습니다' : '다음 글이 없습니다'}</b></span>`;
+    const nav = (q, label) => q ? `<a href="${q.url}"><span>${label}</span><b>${esc(tText(q.title))}</b></a>` : `<span class="none"><span>${label}</span><b>${label === '이전 글' ? '이전 글이 없습니다' : '다음 글이 없습니다'}</b></span>`;
     const body = `
 <section class="page-hero post-hero" style="background-image:url(assets/img/hero-farm.jpg)">
   <div class="wrap">
     <p class="crumb"><a href="index.html">홈</a> · <a href="news.html">홍보센터</a> · <a href="${BOARDS[board].anchor}">${BOARDS[board].label}</a></p>
-    <h1>${esc(p.title)}</h1>
+    <h1>${tHtml(p.title)}</h1>
     <p class="meta">${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}<time datetime="${esc(p.date)}">${showDate(p.date)}</time></p>
   </div>
 </section>
@@ -300,7 +303,7 @@ ${p.html}
     </article>
   </div>
 </section>`;
-    fs.writeFileSync(path.join(OUT, p.url), typo(page({ file: p.url, title: `${esc(p.title)} | 주식회사 해신`, desc, nav: 'news', body, ogImage: p.thumbnail && p.thumbnail.startsWith('/') ? p.thumbnail : '' })));
+    fs.writeFileSync(path.join(OUT, p.url), typo(page({ file: p.url, title: `${esc(tText(p.title))} | 주식회사 해신`, desc, nav: 'news', body, ogImage: p.thumbnail && p.thumbnail.startsWith('/') ? p.thumbnail : '' })));
     built.push(p.url);
   });
 }

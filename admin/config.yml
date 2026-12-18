@@ -41,7 +41,7 @@ collections:
     summary: "{{date | date('YYYY.MM.DD')}}  {{title}}"
     sortable_fields: [date, title]
     fields:
-      - { label: 제목, name: title, widget: string }
+      - { label: 제목, name: title, widget: string, hint: "두 줄로 보이게 하려면 줄을 나눌 자리에 | 를 넣으세요. 예: 제63회 무역의 날 | 700만 불 수출의 탑 수상" }
       - { label: 날짜, name: date, widget: datetime, format: YYYY-MM-DD, date_format: YYYY.MM.DD, time_format: false, default: "{{now}}" }
       - { label: 분류, name: tag, widget: select, options: [공지, 안내, 채용, 행사, 기타], default: 공지 }
       - { label: 내용, name: body, widget: markdown, required: false, hint: "내용을 비워 두면 목록에 제목만 보이고, 눌러서 들어가는 페이지는 만들지 않습니다." }
@@ -56,7 +56,7 @@ collections:
     summary: "{{date | date('YYYY.MM.DD')}}  {{title}}"
     sortable_fields: [date, title]
     fields:
-      - { label: 제목, name: title, widget: string }
+      - { label: 제목, name: title, widget: string, hint: "두 줄로 보이게 하려면 줄을 나눌 자리에 | 를 넣으세요. 예: 제63회 무역의 날 | 700만 불 수출의 탑 수상" }
       - { label: 날짜, name: date, widget: datetime, format: YYYY-MM-DD, date_format: YYYY.MM.DD, time_format: false, default: "{{now}}" }
       - { label: 분류, name: tag, widget: select, options: [수상, 선정, 생산, 수출, 연구, 협약, 행사, 언론, 기타], default: 수상 }
       - { label: 한 줄 요약, name: summary, widget: string, required: false, hint: "목록 카드에 제목 아래 작게 보입니다. 비워도 됩니다." }
@@ -73,7 +73,7 @@ collections:
     summary: "{{date | date('YYYY.MM.DD')}}  [{{tag}}] {{title}}"
     sortable_fields: [date, title]
     fields:
-      - { label: 제목, name: title, widget: string }
+      - { label: 제목, name: title, widget: string, hint: "두 줄로 보이게 하려면 줄을 나눌 자리에 | 를 넣으세요. 예: 제63회 무역의 날 | 700만 불 수출의 탑 수상" }
       - { label: 날짜, name: date, widget: datetime, format: YYYY-MM-DD, date_format: YYYY.MM.DD, time_format: false, default: "{{now}}" }
       - { label: 분류, name: tag, widget: select, options: [수상, 협약, 인증, 선정], default: 수상 }
       - { label: 내용, name: body, widget: markdown, required: false, hint: "비워 두면 목록에 제목만 보입니다." }

@@ -366,6 +366,7 @@ body.menu-open .menu-btn span { background: var(--ink) !important; }
 .quick .tel { background: var(--blue); color: #fff; }
 .quick .kakao { background: #fee500; color: #191600; }
 .quick .yt { background: #ff0000; color: #fff; }
+.quick .blog { background: #03c75a; color: #fff; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
 .quick svg { width: 24px; height: 24px; }
 
 /* ───────── 태블릿 ───────── */
@@ -423,6 +424,7 @@ body.menu-open .menu-btn span { background: var(--ink) !important; }
   .cta { border-radius: 16px; }
   .figs li { padding: 20px 16px; }
   .quick a { width: 46px; height: 46px; }
+  .quick .blog { font-size: 12px; }
   .tabs a { padding: 14px 14px; font-size: 15px; }
   .more { padding-block: 8px; }
   .site-foot nav { gap: 0 22px; }

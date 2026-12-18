@@ -7,6 +7,12 @@ var TXT = { ko: { close: '메뉴 닫기', open: '메뉴 열기', video: '해신 
   var btn = document.querySelector('.menu-btn');
   var drawer = document.getElementById('drawer');
 
+  // 회사소개를 탭별 페이지로 나눔: 예전 주소(about.html#certs 등)로 들어오면 새 페이지로
+  if (/\/about(\.html)?$/.test(location.pathname)) {
+    var moved = { overview: 'overview.html', certs: 'certs.html', sites: 'sites.html', ci: 'ci.html' }[location.hash.slice(1)];
+    if (moved) location.replace(moved);
+  }
+
   // 스크롤하면 머리글 배경 표시
   function onScroll() { head.classList.toggle('scrolled', window.scrollY > 40); }
   onScroll();

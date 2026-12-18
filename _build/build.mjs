@@ -11,7 +11,7 @@ const LANGS = {
   ko: {
     dir: '', html: 'ko', og: 'ko_KR', name: '주식회사 해신', fullName: '주식회사 해신 Haesin Co.,Ltd.', homeTitle: '주식회사 해신 | K-수산물의 가치를 끝까지',
     menu: [
-      { key: 'about', label: '회사소개', href: 'about.html', sub: [['개요·비전', 'about.html#overview'], ['CEO 인사말', 'about.html#ceo'], ['연혁', 'history.html'], ['인증·수상', 'about.html#certs'], ['사업장 안내', 'about.html#sites'], ['CI', 'about.html#ci']] },
+      { key: 'about', label: '회사소개', href: 'about.html', sub: [['CEO 인사말', 'about.html'], ['개요·비전', 'overview.html'], ['연혁', 'history.html'], ['인증·수상', 'certs.html'], ['사업장 안내', 'sites.html'], ['CI', 'ci.html']] },
       { key: 'biz', label: '사업분야', href: 'aquaculture.html', sub: [['해삼 양식', 'aquaculture.html'], ['가공·수출', 'processing.html'], ['해양바이오 소재', 'bio.html'], ['브랜드', 'brands.html']] },
       { key: 'rnd', label: '연구개발', href: 'rnd.html', sub: [['기업부설연구소', 'rnd.html#lab'], ['산학협력', 'rnd.html#partners'], ['특허·상표', 'rnd.html#ip']] },
       { key: 'news', label: '홍보센터', href: 'news.html', sub: [['공지사항', 'news.html#notice'], ['회사 소식', 'news.html#press'], ['수상·협약', 'news.html#awards'], ['홍보영상', 'news.html#video']] },
@@ -21,7 +21,7 @@ const LANGS = {
   en: {
     dir: 'en/', html: 'en', og: 'en_US', name: 'Haesin Co., Ltd.', fullName: 'Haesin Co., Ltd.', homeTitle: 'Haesin Co., Ltd. | Marine Bio Company Rooted in Sea Cucumber',
     menu: [
-      { key: 'about', label: 'Company', href: 'about.html', sub: [['Overview', 'about.html#overview'], ['CEO Message', 'about.html#ceo'], ['History', 'history.html'], ['Certifications & Awards', 'about.html#certs'], ['Locations', 'about.html#sites'], ['CI', 'about.html#ci']] },
+      { key: 'about', label: 'Company', href: 'about.html', sub: [['CEO Message', 'about.html'], ['Overview', 'overview.html'], ['History', 'history.html'], ['Certifications & Awards', 'certs.html'], ['Locations', 'sites.html'], ['CI', 'ci.html']] },
       { key: 'biz', label: 'Business', href: 'aquaculture.html', sub: [['Sea Cucumber Farming', 'aquaculture.html'], ['Processing & Export', 'processing.html'], ['Marine Bio Materials', 'bio.html'], ['Brands', 'brands.html']] },
       { key: 'rnd', label: 'R&D', href: 'rnd.html', sub: [['Research Institute', 'rnd.html#lab'], ['University Partners', 'rnd.html#partners'], ['Patents & Trademarks', 'rnd.html#ip']] },
       { key: 'news', label: 'Media', href: 'news.html', sub: [['Promotional Video', 'news.html#video'], ['News (Korean)', 'news.html#korean']] },
@@ -31,7 +31,7 @@ const LANGS = {
   cn: {
     dir: 'cn/', html: 'zh-CN', og: 'zh_CN', name: '株式会社海神', fullName: '株式会社海神 Haesin Co., Ltd.', homeTitle: '株式会社海神 | 源自海参的海洋生物企业',
     menu: [
-      { key: 'about', label: '公司介绍', href: 'about.html', sub: [['公司概况', 'about.html#overview'], ['CEO致辞', 'about.html#ceo'], ['发展历程', 'history.html'], ['认证与荣誉', 'about.html#certs'], ['经营场所', 'about.html#sites'], ['CI', 'about.html#ci']] },
+      { key: 'about', label: '公司介绍', href: 'about.html', sub: [['CEO致辞', 'about.html'], ['公司概况', 'overview.html'], ['发展历程', 'history.html'], ['认证与荣誉', 'certs.html'], ['经营场所', 'sites.html'], ['CI', 'ci.html']] },
       { key: 'biz', label: '业务领域', href: 'aquaculture.html', sub: [['海参养殖', 'aquaculture.html'], ['加工与出口', 'processing.html'], ['海洋生物原料', 'bio.html'], ['品牌', 'brands.html']] },
       { key: 'rnd', label: '研究开发', href: 'rnd.html', sub: [['企业附属研究所', 'rnd.html#lab'], ['产学合作', 'rnd.html#partners'], ['专利与商标', 'rnd.html#ip']] },
       { key: 'news', label: '宣传中心', href: 'news.html', sub: [['宣传视频', 'news.html#video'], ['公司新闻（韩文）', 'news.html#korean']] },

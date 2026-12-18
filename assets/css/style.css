@@ -692,3 +692,24 @@ body.menu-open .lang-m-btn { background: #fff !important; border-color: var(--li
 .site .photo.ph img { width: 72px; height: auto; opacity: .35; object-fit: contain; }
 /* 실제 사진·상장도 임시 그림 아이콘과 같은 크기로 (아이콘이 차지하던 비율만큼 안쪽 여백) */
 .tr-cup img { box-sizing: border-box; padding: 12% 12% 10%; }
+/* 트로피+내용 묶음을 카드 가운데로 */
+.tr-panel { display: flex; justify-content: center; align-items: center; gap: 48px; max-width: none; }
+.tr-panel .tr-stage { flex: 0 0 260px; }
+.tr-panel .tr-info { flex: 0 1 auto; max-width: 440px; }
+@media (max-width: 767px) { .tr-panel { flex-direction: column; gap: 8px; } .tr-panel .tr-stage { flex: none; width: 100%; } }
+.is-cert .tr-cup img { filter: none; }
+/* 상장: 이미지 크기에 딱 맞는 회색 테두리 (크기는 기존과 동일) */
+.is-cert .tr-cup { display: flex; align-items: flex-end; justify-content: center; }
+.is-cert .tr-cup img { width: auto; height: 78%; max-width: 100%; padding: 0; margin-bottom: 10%; border: 1px solid #e3e7ee; }
+/* 정렬 기준 = 이미지 실제 왼쪽 끝 ~ 가장 긴 텍스트 오른쪽 끝 */
+.tr-panel .tr-stage { flex: 0 0 auto; }
+.tr-cup { width: auto; display: flex; align-items: flex-end; justify-content: center; }
+.tr-cup img { width: auto; height: 167px; max-width: none; padding: 0; margin-bottom: 15px; }
+.is-cert .tr-cup img { width: auto; height: 156px; max-width: none; margin-bottom: 15px; }
+@media (max-width: 767px) {
+  .tr-cup { width: auto; }
+  .tr-cup img { height: 134px; margin-bottom: 12px; }
+  .is-cert .tr-cup img { height: 125px; margin-bottom: 12px; }
+}
+.tr-cup img { filter: none; }
+@media (min-width: 768px) { .tr-panel { gap: 96px; } }

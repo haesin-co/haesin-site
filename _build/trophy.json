@@ -3,7 +3,7 @@
   "items": [
     {
       "shape": "tower",
-      "img": "",
+      "img": "assets/img/awards/export-1200.png?v=3",
       "ko": [
         "1,200만 불",
         "수출의 탑",
@@ -27,8 +27,8 @@
       ]
     },
     {
-      "shape": "cup",
-      "img": "",
+      "shape": "cert",
+      "img": "assets/img/awards/pm-commendation.png?v=3",
       "ko": [
         "국무총리",
         "정부 포상",
@@ -53,7 +53,7 @@
     },
     {
       "shape": "cert",
-      "img": "",
+      "img": "assets/img/awards/motie-minister.png?v=3",
       "ko": [
         "산업통상부",
         "정부 포상",
@@ -78,7 +78,7 @@
     },
     {
       "shape": "tower",
-      "img": "assets/img/awards/export-700.png?v=2",
+      "img": "assets/img/awards/export-700.png?v=3",
       "ko": [
         "700만 불",
         "수출의 탑",
@@ -103,7 +103,7 @@
     },
     {
       "shape": "cert",
-      "img": "assets/img/awards/ocean-startup.jpg?v=2",
+      "img": "assets/img/awards/ocean-startup.png?v=3",
       "ko": [
         "해양수산부",
         "정부 포상",
@@ -128,9 +128,9 @@
     },
     {
       "shape": "cert",
-      "img": "",
+      "img": "assets/img/awards/mss-minister.png?v=3",
       "ko": [
-        "중기부",
+        "중소벤처기업부",
         "정부 포상",
         "2025",
         "중소벤처기업부 장관 표창",
@@ -153,7 +153,7 @@
     },
     {
       "shape": "tower",
-      "img": "assets/img/awards/export-500.png",
+      "img": "assets/img/awards/export-500.png?v=3",
       "ko": [
         "500만 불",
         "수출의 탑",
@@ -178,7 +178,7 @@
     },
     {
       "shape": "tower",
-      "img": "assets/img/awards/export-200.png",
+      "img": "assets/img/awards/export-200.png?v=3",
       "ko": [
         "200만 불",
         "수출의 탑",

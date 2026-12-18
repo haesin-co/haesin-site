@@ -66,6 +66,7 @@ const LANG_NAME = { ko: '한국어', en: 'English', cn: '中文' };
 
 
 // ───────── 주요 수상 (공 버튼 + 트로피/상장) : _build/trophy.json 한 곳에서 관리 ─────────
+function pngSize(src){ const b=fs.readFileSync(new URL('../'+src.split('?')[0], import.meta.url)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; }
 const TROPHY = JSON.parse(fs.readFileSync(new URL('./trophy.json', import.meta.url), 'utf8')).items;
 const TR_ICON = {
   tower: '<svg viewBox="0 0 120 160" aria-hidden="true"><rect x="26" y="140" width="68" height="16" rx="3" fill="#1b2c63"/><rect x="36" y="126" width="48" height="16" rx="2" fill="url(#tr-g)"/><polygon points="47,126 73,126 66,46 54,46" fill="url(#tr-g)"/><polygon points="60,46 66,46 73,126 60,126" fill="#000" opacity=".12"/><circle cx="60" cy="30" r="17" fill="url(#tr-g)"/><ellipse cx="60" cy="30" rx="7.5" ry="17" fill="none" stroke="#a86b0c" stroke-width="2"/><path d="M43 30h34M46 21h28M46 39h28" stroke="#a86b0c" stroke-width="2" fill="none"/></svg>',
@@ -79,7 +80,7 @@ function trophyHtml(lang) {
   const picks = TROPHY.map((a, i) => `<button type="button" role="tab" id="tr-t${i}" aria-controls="tr-p${i}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}><span class="tr-ball">${TR_ICON[a.shape] || TR_ICON.cup}</span><em>${a[lang][0]}</em></button>`).join('');
   const panels = TROPHY.map((a, i) => {
     const [, kind, year, title, sub] = a[lang];
-    const art = a.img ? `<img src="${a.img}" alt="" loading="lazy">` : (TR_ICON[a.shape] || TR_ICON.cup);
+    const art = a.img ? `<img src="${a.img}" alt="" width="${pngSize(a.img)[0]}" height="${pngSize(a.img)[1]}" loading="lazy">` : (TR_ICON[a.shape] || TR_ICON.cup);
     const cls = a.shape === 'cert' ? ' is-cert' : (a.img && a.shape === 'tower' ? ' is-tall' : '');
     return `<div class="tr-panel${cls}" role="tabpanel" id="tr-p${i}" aria-labelledby="tr-t${i}"${i ? ' hidden' : ''}><div class="tr-stage"><i class="tr-glow"></i><span class="tr-cup">${art}<i class="tr-shine"></i></span><i class="tr-spark s1"></i><i class="tr-spark s2"></i><i class="tr-spark s3"></i></div><div class="tr-info"><p class="tr-kind">${kind} · ${year}</p><h3>${title}</h3><p>${sub}</p></div></div>`;
   }).join('');

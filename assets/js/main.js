@@ -114,7 +114,7 @@ var TXT = { ko: { close: '메뉴 닫기', open: '메뉴 열기', video: '해신 
       imgs.forEach(function (im, k) { im.classList.toggle('on', k === cur); });
       dots.querySelectorAll('button').forEach(function (b, k) { if (k === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     }
-    function play() { clearInterval(timer); if (!still) timer = setInterval(function () { show(cur + 1); }, 3000); }
+    function play() { clearInterval(timer); if (!still) timer = setInterval(function () { show(cur + 1); }, 2000); }
     box.addEventListener('mouseenter', function () { clearInterval(timer); });
     box.addEventListener('mouseleave', play);
     var x0 = null;

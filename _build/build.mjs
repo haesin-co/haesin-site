@@ -199,7 +199,7 @@ function fillContent(body) {
   return body
     .replace(/\{\{board:(\w+)\}\}/g, (_, b) => POSTS[b]?.length ? `<ul class="board">${POSTS[b].map(rowHtml).join('')}</ul>` : empty)
     .replace(/\{\{cards:(\w+)\}\}/g, (_, b) => POSTS[b]?.length ? `<div class="news">${POSTS[b].map(p => cardHtml(p, true)).join('')}</div>` : empty)
-    .replace(/\{\{latest:(\w+):(\d+)\}\}/g, (_, b, n) => `<div class="news">${(POSTS[b] || []).slice(0, +n).map(p => cardHtml(p, false)).join('')}</div>`);
+    .replace(/\{\{latest:(\w+):(\d+)\}\}/g, (_, b, n) => POSTS[b]?.length ? `<div class="news">${POSTS[b].slice(0, +n).map(p => cardHtml(p, false)).join('')}</div>` : empty);
 }
 
 function page({ file, title, desc, nav, home, body, ogImage, lang = 'ko' }) {

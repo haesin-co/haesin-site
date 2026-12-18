@@ -114,7 +114,6 @@ function header(nav, lang, file) {
   <ul>${drawer}</ul>
   <div class="foot">
     <a class="btn primary" href="contact.html">${t.drawerContact}</a>
-    <div class="lang">${langs(false)}</div>
   </div>
 </div>`;
 }

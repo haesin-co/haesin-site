@@ -576,3 +576,24 @@ html:lang(en) .contact-list b { white-space: nowrap; }
   .cta::after { animation-duration: 6s; }
   .cta > * { position: relative; z-index: 1; }
 }
+
+/* 회사소개: 전체 수상 내역 표 */
+.aw-h { font-size: 20px; margin: 48px 0 16px; }
+.aw-h small { font-size: 15px; font-weight: 600; color: var(--blue); margin-left: 4px; }
+.awlist { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); font-size: 15px; }
+.awlist th { text-align: left; padding: 13px 14px; background: var(--soft); color: var(--ink); font-size: 14px; font-weight: 700; border-bottom: 1px solid var(--line); }
+.awlist td { padding: 15px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.awlist td:first-child { width: 120px; white-space: nowrap; color: var(--blue); font-weight: 700; font-variant-numeric: tabular-nums; }
+.awlist td:nth-child(2) { color: var(--ink); font-weight: 600; }
+.awlist td:last-child { width: 32%; color: var(--muted); }
+.awlist tbody tr:hover { background: var(--soft); }
+html:lang(zh) .awlist td { word-break: keep-all; }
+@media (max-width:767px) {
+  .awlist thead { display: none; }
+  .awlist, .awlist tbody, .awlist tr, .awlist td { display: block; width: auto !important; }
+  .awlist tr { padding: 14px 2px; border-bottom: 1px solid var(--line); }
+  .awlist td { padding: 0; border: 0; }
+  .awlist td:first-child { font-size: 13px; }
+  .awlist td:nth-child(2) { margin: 3px 0 2px; font-size: 15px; }
+  .awlist td:last-child { font-size: 13px; }
+}

@@ -365,6 +365,7 @@ body.menu-open .menu-btn span { background: var(--ink) !important; }
 .quick a { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 10px 24px -8px rgba(0,0,0,.35); }
 .quick .tel { background: var(--blue); color: #fff; }
 .quick .kakao { background: #fee500; color: #191600; }
+.quick .store { background: #fff; color: #03c75a; }
 .quick .yt { background: #ff0000; color: #fff; }
 .quick .blog { background: #03c75a; color: #fff; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
 .quick svg { width: 24px; height: 24px; }

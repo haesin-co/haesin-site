@@ -80,7 +80,7 @@ function trophyHtml(lang) {
   const panels = TROPHY.map((a, i) => {
     const [, kind, year, title, sub] = a[lang];
     const art = a.img ? `<img src="${a.img}" alt="" loading="lazy">` : (TR_ICON[a.shape] || TR_ICON.cup);
-    const cls = a.shape === 'cert' ? ' is-cert' : '';
+    const cls = a.shape === 'cert' ? ' is-cert' : (a.img && a.shape === 'tower' ? ' is-tall' : '');
     return `<div class="tr-panel${cls}" role="tabpanel" id="tr-p${i}" aria-labelledby="tr-t${i}"${i ? ' hidden' : ''}><div class="tr-stage"><i class="tr-glow"></i><span class="tr-cup">${art}<i class="tr-shine"></i></span><i class="tr-spark s1"></i><i class="tr-spark s2"></i><i class="tr-spark s3"></i></div><div class="tr-info"><p class="tr-kind">${kind} · ${year}</p><h3>${title}</h3><p>${sub}</p></div></div>`;
   }).join('');
   return `<div class="trophy" data-trophy>${defs}<div class="tr-picks" role="tablist" aria-label="${TR_LABEL[lang]}">${picks}</div><div class="tr-panels">${panels}</div></div>`;

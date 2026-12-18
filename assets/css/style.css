@@ -659,12 +659,11 @@ body.menu-open .lang-m-btn { background: #fff !important; border-color: var(--li
 .tr-info p:last-child { margin: 10px 0 0; font-size: 16px; color: var(--muted); }
 .trophy + .certs { margin-top: 24px; }
 .tr-cup img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 10px 14px rgba(16,30,70,.18)); }
-.is-cert .tr-cup { width: 190px; height: 220px; filter: drop-shadow(0 10px 16px rgba(16,30,70,.18)); }
-.tr-picks { gap: 24px; }
+.tr-picks { gap: 20px; }
 @media (max-width: 1023px) and (min-width: 768px) { .tr-picks { gap: 14px; } .tr-ball { width: 66px; height: 66px; } }
 @media (max-width: 767px) {
   .trophy { padding: 24px 16px; }
-  .tr-picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 8px; }
+  .tr-picks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 6px; }
   .tr-picks button { min-width: 0; }
   .tr-ball { width: 60px; height: 60px; } .tr-ball svg { width: 32px; height: 42px; }
   .tr-picks em { font-size: 12px; white-space: normal; text-align: center; word-break: keep-all; }
@@ -691,3 +690,5 @@ body.menu-open .lang-m-btn { background: #fff !important; border-color: var(--li
 /* 사진 준비 전 자리: 연한 배경에 심볼 */
 .site .photo.ph { display: grid; place-items: center; background: var(--soft); }
 .site .photo.ph img { width: 72px; height: auto; opacity: .35; object-fit: contain; }
+/* 실제 사진·상장도 임시 그림 아이콘과 같은 크기로 (아이콘이 차지하던 비율만큼 안쪽 여백) */
+.tr-cup img { box-sizing: border-box; padding: 12% 12% 10%; }

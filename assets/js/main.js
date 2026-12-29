@@ -213,3 +213,36 @@ var TXT = { ko: { close: '메뉴 닫기', open: '메뉴 열기', video: '해신 
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !touched) start(); else stop(); }); }).observe(box);
   else start();
 })();
+
+/* 인증서 크게 보기 */
+(function () {
+  var view = document.querySelector('.cert-view');
+  var items = document.querySelectorAll('.cert-grid button');
+  if (!view || !view.showModal) return;
+  var img = view.querySelector('img'), now = 0, startX = 0;
+  function show(n) {
+    now = (n + items.length) % items.length;
+    var name = items[now].querySelector('.cert-name').textContent;
+    img.src = items[now].querySelector('img').src.replace('-s.jpg', '.jpg');
+    img.alt = name;
+    view.querySelector('b').textContent = name;
+    view.querySelector('p span').textContent = (now + 1) + ' / ' + items.length;
+  }
+  items.forEach(function (b, n) {
+    b.addEventListener('click', function () { show(n); view.showModal(); document.documentElement.style.overflow = 'hidden'; });
+  });
+  view.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
+  view.querySelector('.cv-x').addEventListener('click', function () { view.close(); });
+  view.querySelector('.cv-prev').addEventListener('click', function () { show(now - 1); });
+  view.querySelector('.cv-next').addEventListener('click', function () { show(now + 1); });
+  view.addEventListener('click', function (e) { if (e.target === view) view.close(); });
+  view.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(now - 1);
+    if (e.key === 'ArrowRight') show(now + 1);
+  });
+  view.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+  view.addEventListener('touchend', function (e) {
+    var d = e.changedTouches[0].clientX - startX;
+    if (Math.abs(d) > 50) show(now + (d < 0 ? 1 : -1));
+  });
+})();

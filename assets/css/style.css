@@ -714,3 +714,68 @@ body.menu-open .lang-m-btn { background: #fff !important; border-color: var(--li
 .tr-cup img { filter: none; }
 @media (min-width: 768px) { .tr-panel { gap: 96px; } }
 @media (min-width: 768px) { .tr-panel .tr-info { max-width: 640px; } }
+
+/* 브랜드 페이지: 브랜드별 제품 */
+.bp-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;scroll-margin-top:calc(var(--head) + 20px)}
+.bp-logo{background:linear-gradient(160deg,#2d55b8,#1d3a86);display:grid;place-items:center;padding:28px}
+.bp-logo img{width:190px;max-width:70%;max-height:90px;object-fit:contain}
+.bp-cat{font-size:14px;font-weight:700;color:var(--blue)}
+.bp-card h3{font-size:24px;margin:4px 0 8px}
+.bp-card p{color:var(--muted);font-size:15px;line-height:1.65}
+.bp-card ul{list-style:none;margin:0;padding:0}
+.bp-top{display:grid;grid-template-columns:300px 1fr}
+.bp-top .bp-txt{padding:32px 36px;align-self:center}
+.bp-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px;padding:32px 32px 36px!important;border-top:1px solid var(--line)}
+.bp-item h4{font-size:17px;margin:14px 0 0}
+.bp-three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(0,1fr);gap:24px;margin-top:24px}
+.bp-three .bp-card{display:flex;flex-direction:column}
+.bp-three .bp-logo{height:150px}
+.bp-body{padding:26px 28px 30px;flex:1;display:flex;flex-direction:column}
+.bp-solo{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:20px;margin-top:auto!important;padding-top:22px!important}
+@media(max-width:1000px){.bp-three{grid-template-columns:minmax(0,1fr)}.bp-solo{grid-auto-flow:row}.bp-three .bp-item{display:grid;grid-template-columns:42% 1fr;column-gap:20px}.bp-three .bp-item h4{align-self:center;margin:0}}
+@media(max-width:767px){.bp-top{grid-template-columns:1fr}.bp-logo{height:140px}.bp-top .bp-txt{padding:24px 22px}.bp-body{padding:24px 22px}.bp-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;padding:20px 18px 24px!important}.bp-row .bp-item h4{font-size:15px;margin-top:10px}}
+.bp-pic { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 12px; background: #edf0f7; overflow: hidden; }
+.bp-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (min-width: 1001px) { html[lang="en"] .bp-three .bp-item h4 { min-height: 2lh; } }
+.bp-row .bp-pic { position: relative; aspect-ratio: 4 / 3; }
+@media (max-width: 1000px) { .page-hero.hero-brand { background-position: 78% center; } }
+/* 소품 묶음의 중심(사진 높이의 53.8%)을 메뉴 아래 보이는 영역의 한가운데에 맞춤 */
+@media (min-width: 1001px) { .page-hero.hero-brand { background-position: 50% calc(50% + var(--head) / 2 - 1.63vw); } }
+/* 큰 화면: 배경을 옆으로 넓힌 사진으로 소품 위아래 여백 확보 */
+@media (min-width: 1560px) { .page-hero.hero-brand { background-image: url(../img/brand-hero-wide.jpg) !important; background-position-y: calc(50% + var(--head) / 2 - 1.25vw); } }
+@media (min-width: 1921px) { .page-hero.hero-brand { min-height: 23.6vw; display: grid; align-items: center; } .page-hero.hero-brand .wrap { width: 100%; } }
+.bp-item h4 small { font-size: 13px; font-weight: 600; color: var(--blue); white-space: nowrap; }
+
+/* 보유 인증·선정: 인증서 이미지 */
+.cert-grid { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 20px; }
+.cert-grid li { width: calc((100% - 100px) / 6); }
+.cert-grid button { display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: zoom-in; text-align: center; }
+.cert-pic { display: block; aspect-ratio: 210 / 297; border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; transition: border-color .2s, transform .2s; }
+.cert-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cert-grid button:hover .cert-pic, .cert-grid button:focus-visible .cert-pic { border-color: var(--blue); transform: translateY(-3px); }
+.cert-name { display: block; margin-top: 12px; font-size: 16px; font-weight: 700; line-height: 1.4; word-break: keep-all; }
+.cert-view { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(8, 16, 40, .86); }
+.cert-view[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; }
+.cert-view::backdrop { background: none; }
+.cert-view img { align-self: center; max-width: min(86vw, 760px); max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px); background: #fff; border-radius: 6px; }
+.cert-view p { margin: 0; padding: 0 0 26px; color: #fff; font-size: 17px; text-align: center; }
+.cert-view p span { margin-left: 10px; opacity: .75; }
+.cert-view button { position: fixed; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .94); color: var(--blue); display: grid; place-items: center; cursor: pointer; }
+.cert-view svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cv-x { top: 20px; right: 20px; } .cv-prev { left: 20px; top: calc(50% - 24px); } .cv-next { right: 20px; top: calc(50% - 24px); }
+@media (max-width: 767px) {
+  .cert-grid { gap: 20px 10px; } .cert-grid li { width: calc((100% - 20px) / 3); }
+  .cert-name { margin-top: 8px; font-size: 13px; }
+  .cert-view img { max-width: 92vw; } .cert-view button { width: 42px; height: 42px; } .cv-prev { left: 8px; } .cv-next { right: 8px; }
+}
+
+/* 좁은 화면 줄바꿈 */
+.season .months span { white-space: nowrap; }
+@media (max-width: 400px) { html:lang(en) .brands h3 { font-size: 15px; } }
+
+/* 상단 전용 이미지(해양바이오·연구개발·홍보센터): 물건이 오른쪽에 있어 오른쪽 기준으로 맞춤 */
+.page-hero.hero-wide { background-position: 100% 50%; }
+.page-hero.hero-bio::after { background: linear-gradient(90deg, rgba(8,20,52,.6), rgba(8,20,52,.12)); }
+@media (min-width: 1001px) { .page-hero.hero-bio p { max-width: 540px; } html[lang^="ko"] .page-hero.hero-bio p { max-width: 20.5em; } }
+@media (max-width: 1000px) { .page-hero.hero-bio::after { background: linear-gradient(90deg, rgba(8,20,52,.8), rgba(8,20,52,.4)); } }
+@media (min-width: 1921px) { .page-hero.hero-wide { min-height: 23.6vw; display: grid; align-items: center; } .page-hero.hero-wide .wrap { width: 100%; } }

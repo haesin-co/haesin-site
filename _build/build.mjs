@@ -205,6 +205,11 @@ function typo(html) {
   return html.slice(0, i) + body.map((part, k) => k % 2 ? part : part.replace(/>([^<]+)</g, (m, s) => '>' + typoText(s) + '<')).join('');
 }
 
+// 중문: 문단 끝에 한두 글자만 다음 줄로 넘어가지 않게 마지막 다섯 글자를 묶음
+function typoZh(html) {
+  return html.replace(/([A-Za-z]{0,10}[\u4e00-\u9fff0-9]{2,5})([。）]*)(<\/(?:p|li|dd)>)/g, (m, t, end, tag) => t.replace(/(?<=.)(?=[\u4e00-\u9fff])|(?<=[\u4e00-\u9fff])(?=.)/g, WJ) + end + tag);
+}
+
 // ── 홍보센터 글: 목록·카드·상세 페이지 ──
 const POSTS = loadPosts(OUT);
 // 글 제목: " | " 로 나누면 화면에서 두 줄로 (창 제목·이전/다음 글에서는 한 줄)
@@ -288,7 +293,7 @@ for (const lang of Object.keys(LANGS)) {
     const body = fillContent(rawBody).replace(/\{\{icon:(\w+)\}\}/g, (_, n) => icon(n)).replace('{{trophy}}', () => trophyHtml(lang));
     const title = meta.home ? L.homeTitle : `${meta.title} | ${L.name}`;
     const html = page({ file: f, title, desc: meta.desc, nav: meta.nav, home: meta.home, body, lang });
-    fs.writeFileSync(path.join(OUT, L.dir, f), lang === 'ko' ? typo(html) : html);
+    fs.writeFileSync(path.join(OUT, L.dir, f), lang === 'ko' ? typo(html) : lang === 'cn' ? typoZh(html) : html);
     built.push(L.dir + f);
   }
   console.log('built', lang, SRCS[lang].length, 'pages');
@@ -305,7 +310,7 @@ for (const [board, list] of Object.entries(POSTS)) {
     const desc = p.summary || plain.slice(0, 110) || `${BOARDS[board].label} | 주식회사 해신`;
     const nav = (q, label) => q ? `<a href="${q.url}"><span>${label}</span><b>${esc(tText(q.title))}</b></a>` : `<span class="none"><span>${label}</span><b>${label === '이전 글' ? '이전 글이 없습니다' : '다음 글이 없습니다'}</b></span>`;
     const body = `
-<section class="page-hero post-hero" style="background-image:url(assets/img/hero-farm.jpg)">
+<section class="page-hero post-hero hero-wide hero-news" style="background-image:url(assets/img/news-hero.jpg)">
   <div class="wrap">
     <p class="crumb"><a href="index.html">홈</a> · <a href="news.html">홍보센터</a> · <a href="${BOARDS[board].anchor}">${BOARDS[board].label}</a></p>
     <h1>${tHtml(p.title)}</h1>

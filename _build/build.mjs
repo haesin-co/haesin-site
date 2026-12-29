@@ -310,7 +310,7 @@ for (const [board, list] of Object.entries(POSTS)) {
     const desc = p.summary || plain.slice(0, 110) || `${BOARDS[board].label} | 주식회사 해신`;
     const nav = (q, label) => q ? `<a href="${q.url}"><span>${label}</span><b>${esc(tText(q.title))}</b></a>` : `<span class="none"><span>${label}</span><b>${label === '이전 글' ? '이전 글이 없습니다' : '다음 글이 없습니다'}</b></span>`;
     const body = `
-<section class="page-hero post-hero hero-wide hero-news" style="background-image:url(assets/img/news-hero.jpg)">
+<section class="page-hero post-hero hero-wide hero-news" style="background-image:url(assets/img/news-hero.jpg?v=2)">
   <div class="wrap">
     <p class="crumb"><a href="index.html">홈</a> · <a href="news.html">홍보센터</a> · <a href="${BOARDS[board].anchor}">${BOARDS[board].label}</a></p>
     <h1>${tHtml(p.title)}</h1>

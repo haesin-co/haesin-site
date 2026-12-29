@@ -776,6 +776,12 @@ body.menu-open .lang-m-btn { background: #fff !important; border-color: var(--li
 /* 상단 전용 이미지(해양바이오·연구개발·홍보센터): 물건이 오른쪽에 있어 오른쪽 기준으로 맞춤 */
 .page-hero.hero-wide { background-position: 100% 50%; }
 .page-hero.hero-bio::after { background: linear-gradient(90deg, rgba(8,20,52,.6), rgba(8,20,52,.12)); }
-@media (min-width: 1001px) { .page-hero.hero-bio p { max-width: 540px; } html[lang^="ko"] .page-hero.hero-bio p { max-width: 20.5em; } }
 @media (max-width: 1000px) { .page-hero.hero-bio::after { background: linear-gradient(90deg, rgba(8,20,52,.8), rgba(8,20,52,.4)); } }
 @media (min-width: 1921px) { .page-hero.hero-wide { min-height: 23.6vw; display: grid; align-items: center; } .page-hero.hero-wide .wrap { width: 100%; } }
+/* 물건이 화면 끝이 아니라 본문 폭 오른쪽 안에 오도록 (이미지 중심 기준 배치) */
+@media (min-width: 1001px) { .page-hero.hero-wide { background-position-x: calc(50% - max(0px, 620px - 50vw)); } }
+@media (min-width: 601px) and (max-width: 1000px) { .page-hero.hero-wide { background-position-x: 58%; } }
+@media (max-width: 600px) { .page-hero.hero-wide { background-position-x: 72%; } }
+@media (min-width: 1201px) { html[lang^="en"] .page-hero.hero-bio p { max-width: 38em; } }
+/* 메인 브랜드 카드: 글 영역까지 한 장의 카드로 보이게 */
+.brands .brand { box-shadow: 0 12px 32px rgba(2,7,24,.28), 0 2px 6px rgba(2,7,24,.14); }

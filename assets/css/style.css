@@ -785,3 +785,19 @@ body.menu-open .lang-m-btn { background: #fff !important; border-color: var(--li
 @media (min-width: 1201px) { html[lang^="en"] .page-hero.hero-bio p { max-width: 38em; } }
 /* 메인 브랜드 카드: 글 영역까지 한 장의 카드로 보이게 */
 .brands .brand { box-shadow: 0 12px 32px rgba(2,7,24,.28), 0 2px 6px rgba(2,7,24,.14); }
+/* 보유 인증·선정: 연한 하늘색 배경 위에 액자처럼 */
+.cert-band { padding: 72px 0 96px; background: linear-gradient(180deg, #eef4fc, #dce8f8); }
+.cert-band h3 { font-size: 26px; }
+.cert-band .cert-grid { gap: 36px 22px; margin-top: 32px; }
+.cert-band .cert-grid li { width: calc((100% - 110px) / 6); }
+.cert-band .cert-pic { border: 0; border-radius: 4px; padding: 7px; box-shadow: 0 4px 10px rgba(20, 42, 102, .16); transition: transform .25s, box-shadow .25s; }
+.cert-band .cert-grid button:hover .cert-pic, .cert-band .cert-grid button:focus-visible .cert-pic { transform: translateY(-6px); box-shadow: 0 10px 18px rgba(20, 42, 102, .22); }
+.cert-band .cert-name { margin-top: 16px; color: var(--ink); }
+@media (max-width: 1000px) {
+  .cert-band { padding: 48px 0 64px; }
+  .cert-band h3 { font-size: 21px; }
+  .cert-band .cert-grid { gap: 24px 12px; margin-top: 22px; }
+  .cert-band .cert-grid li { width: calc((100% - 24px) / 3); }
+  .cert-band .cert-pic { padding: 4px; }
+  .cert-band .cert-name { margin-top: 10px; }
+}
